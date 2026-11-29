@@ -987,14 +987,14 @@ Cuốn này dạy **phức điệu nghiêm khắc** — lối viết nhiều bè
     id: 'kirnberger',
     title: 'Nghệ Thuật Viết Sạch Trong Âm Nhạc',
     volume: 'J. Ph. Kirnberger',
-    subtitle: 'Phần I cuốn Die Kunst des reinen Satzes in der Musik (Berlin & Königsberg, 1774): âm giai và chỉnh âm, quãng, hợp âm, nghịch âm chính yếu và ngẫu nhiên, câu và kết, chuyển giọng, giai điệu, đối âm đơn và hoa mỹ, phân tích bằng bass nền — kèm gần 500 thí dụ cắt từ bản in gốc.',
+    subtitle: 'Die Kunst des reinen Satzes in der Musik, Phần I (1774) và Phần II (ba tập, 1776 – 1779): âm giai và chỉnh âm, quãng, hợp âm, câu và kết, chuyển giọng, đối âm đơn và hoa mỹ, bass nền; đặt bass cho giai điệu, điệu thức nhà thờ, giai điệu, nhịp và nhịp điệu, đối âm kép và canon, mẫu nhạc của Bach — kèm gần 1.500 thí dụ cắt từ bản in gốc.',
     author: 'Lamar',
     audience: 'Đã học xong Nhạc Lý Cơ Bản · đọc được khoá Sol và khoá Fa',
     hue: 30,
     glyph: '𝄢',
     coverImage: kirnbergerCover,
     preface: `
-**Johann Philipp Kirnberger** (1721 – 1783), nhạc sĩ cung đình và thầy dạy sáng tác của Công chúa Anna Amalia nước Phổ, viết *Die Kunst des reinen Satzes in der Musik* ("nghệ thuật viết sạch trong âm nhạc") để dạy viết hoà âm và đối âm "sạch nhất", dựa trên nguyên lý và trên tác phẩm của các bậc thầy, đứng đầu là J. S. Bach. Cuốn sách này đọc theo **Phần I**, bản Berlin – Königsberg 1774, thuộc phạm vi công cộng.
+**Johann Philipp Kirnberger** (1721 – 1783), nhạc sĩ cung đình và thầy dạy sáng tác của Công chúa Anna Amalia nước Phổ, viết *Die Kunst des reinen Satzes in der Musik* ("nghệ thuật viết sạch trong âm nhạc") để dạy viết hoà âm và đối âm "sạch nhất", dựa trên nguyên lý và trên tác phẩm của các bậc thầy, đứng đầu là J. S. Bach. Cuốn sách này đọc theo **Phần I** (bản Berlin – Königsberg 1774) và **Phần II** (ba tập in năm 1776, 1777 và 1779), đều thuộc phạm vi công cộng.
 
 ## Hệ thống của sách
 - **Phần I** giới thiệu cuốn sách và người viết.
@@ -1002,7 +1002,10 @@ Cuốn này dạy **phức điệu nghiêm khắc** — lối viết nhiều bè
 - **Phần IV** theo Abschnitt 6 – 8: câu hoà âm, kết, chuyển giọng gần và xa, enharmonic.
 - **Phần V** theo Abschnitt 9 – 11: giai điệu, đối âm đơn từ hai đến sáu bè, đối âm hoa mỹ, nhịp và vũ khúc, chorale và aria.
 - **Phần VI** là Phụ lục của Kirnberger: phân tích một bản đàn phím bằng **bass nền** (chỉ hợp âm ba và hợp âm 7).
-- Thí dụ nhạc trong mỗi bài là **ảnh cắt từ bản in 1774**, đặt đúng chỗ sách bàn đến. Mọi luật ghi theo sách, kèm số trang bản in; câu trích là bản dịch sát từ tiếng Đức. Chỗ bản in sai, chỗ OCR không đọc chắc, chỗ là ý kiến riêng của Kirnberger đều ghi rõ trong bài.
+- **Phần VII – VIII** đọc Phần II, tập 1 (1776): đặt bass cho một giai điệu, điệu thức nhà thờ và tính cách các giọng, giai điệu trôi chảy, chuyển động, loại nhịp và nhịp điệu.
+- **Phần IX** đọc tập 2 (1777): đối âm kép ở quãng 8, 10, 12 và canon.
+- **Phần X** đọc tập 3 (1779): phần kết về đối âm kép, luật năm bè của Bach, phê bình Rameau, Musikalisches Opfer, thư của A. Scarlatti, chỉnh âm và tranh luận với Marpurg. Ba tập dừng ở đối âm kép; phần về fuga và hình thức Kirnberger hứa không có trong sách.
+- Thí dụ nhạc trong mỗi bài là **ảnh cắt từ bản in gốc** (1774 cho Phần I, 1776 – 1779 cho Phần II, ghi tập và trang), đặt đúng chỗ sách bàn đến. Mọi luật ghi theo sách, kèm số trang bản in; câu trích là bản dịch sát từ tiếng Đức. Chỗ bản in sai, chỗ OCR không đọc chắc, chỗ là ý kiến riêng của Kirnberger đều ghi rõ trong bài.
 - Đây là một hệ riêng: không trộn với *Hoà Âm Cổ Điển* (trường phái Nga – Xô viết), *Bass Đi Liên Tục, Hoà Âm và Sáng Tác* (Albrechtsberger) hay *Những Bước Lên Đỉnh Parnassus* (Fux), chỉ có liên kết để đối chiếu.
 
 ## Cách đọc
@@ -1090,6 +1093,60 @@ Cuốn này dạy **phức điệu nghiêm khắc** — lối viết nhiều bè
         exercises: [
           'Chép bass nền, dòng nốt treo và Generalbaß cho 16 ô đầu một prelude của Bach theo đúng lối Phụ lục.',
           'Tìm trong bản phụ lục ba chỗ nốt lướt không đều và giải thích vì sao bass nền không đặt hợp âm trên chúng.',
+        ],
+      },
+      {
+        title: 'Phần II: đặt bass, điệu thức và giai điệu',
+        intro: 'Tập 1 (1776), Abschnitt 1 – 3: viết sạch chưa đủ; bốn cách đặt bass và 26 bass cho một chorale; điệu thức nhà thờ, chorale của Bach, ba lớp giọng; giai điệu trôi chảy và tính cách các quãng.',
+        chapters: [
+          { slug: 'dat-bass-cho-giai-dieu-kirnberger', focus: 'Bốn cách đặt bass; luật nối hợp âm ba; bass theo lời; 26 bass "Ach Gott und Herr"; âm đứng.' },
+          { slug: 'dieu-thuc-va-giong-kirnberger', focus: 'Sáu điệu, đích và phó; chorale mẫu; Printz, Buttstett, vị trí nửa cung; kết; dur, moll; ba lớp giọng.' },
+          { slug: 'giai-dieu-troi-chay-kirnberger', focus: 'Câu mở đầu; hoà âm dưới giai điệu; âm lạ; từng quãng; đọc lời; chromatic; tính cách quãng.' },
+        ],
+        exercises: [
+          'Đặt bốn bass khác nhau cho một chorale tám ô theo bốn cách của Kirnberger, rồi chọn bass hợp với lời nhất và giải thích.',
+          'Hát một giai điệu ngắn ở dorisch rồi ở aeolisch (đổi quãng 6); ghi lại khác biệt tính cách theo cảm nhận của bạn.',
+          'Viết một giai điệu tám ô chỉ trên I, IV, V mà vẫn trôi, có đúng một âm lạ ở trọng âm chính.',
+        ],
+      },
+      {
+        title: 'Phần II: chuyển động, nhịp và nhịp điệu',
+        intro: 'Tập 1, Abschnitt 4: tempo giusto và tính chất chuyển động; các loại nhịp và tính cách của chúng; phách mạnh, nốt kết; câu (Einschnitt), đoạn (Abschnitt), độ dài, Cäsur, nhịp điệu quấn vào nhau.',
+        chapters: [
+          { slug: 'chuyen-dong-va-loai-nhip-kirnberger', focus: 'Tempo giusto; vì sao chỉ 2, 3, 4 thời; alla breve, 2/4, 6/16, 4/4 lớn và nhỏ, 3/2, 9/8; chọn nhịp cho lời.' },
+          { slug: 'nhip-dieu-va-cau-doan-kirnberger', focus: 'Đoạn và câu; chỉ đoạn cuối kết ở chủ; câu 4 ô; câu 3, 5, 7 ô; điểm kết ở thời mạnh; tinh thần đoạn đầu.' },
+        ],
+        exercises: [
+          'Lấy một giai điệu 2/4 và viết lại ở ¢ và ở 6/8 (chia ba); đàn cả ba và mô tả chuyển động khác nhau.',
+          'Đếm "eins zwey drey vier" trên ba bài quen thuộc để biết bài nào thật sự bốn thời, bài nào hai thời.',
+          'Phân tích câu và đoạn của một menuet của Mozart: số ô mỗi câu, chỗ kết, chỗ Cäsur.',
+        ],
+      },
+      {
+        title: 'Phần II: đối âm kép và canon',
+        intro: 'Tập 2 (1777), Abschnitt 5: đối âm kép ở quãng 8, 10, 12; hệ các đối âm; phê bình Fux; biến hình giai điệu, ostinato, canon; nghệ thuật hữu ích và "nghệ thuật không ra bánh mì".',
+        chapters: [
+          { slug: 'doi-am-kep-quang-tam-kirnberger', focus: 'Bảng 9 trừ; luật quãng 5, 4, 9; Versetzung – Verwechslung – Umkehrung; ba, bốn bè; Bach, Gasparini; canon.' },
+          { slug: 'doi-am-kep-quang-muoi-va-muoi-hai-kirnberger', focus: 'Không quãng 3, 6 liên tiếp; hai bè thành bốn bè; fuga b moll của Bach; quãng 12 và 6 – 5; Fux; mẹo hai khoá.' },
+          { slug: 'canon-va-nghe-thuat-doi-am-kirnberger', focus: 'Đảo chiều, đi ngược, tăng giảm trường độ; trò vô ích; ostinato của Händel và Bach; canon của các con Bach và Fasch.' },
+        ],
+        exercises: [
+          'Viết một đối âm tám ô trên cantus firmus đảo được ở quãng 8 (không quãng 5 ở đầu, cuối; không hai quãng 4 liền), rồi đảo và kiểm tra.',
+          'Làm câu ấy đảo được ở quãng 10, rồi thêm bản sao cách quãng 10 để thành ba bè.',
+          'Dùng mẹo hai khoá (khoá Sol và khoá soprano) để viết một bè đúng ở cả đối âm quãng 3.',
+        ],
+      },
+      {
+        title: 'Phần II: phần kết, mẫu nhạc và chỉnh âm',
+        intro: 'Tập 3 (1779): đối âm quãng 7; bênh vực đối âm kép và canon; luật năm bè của Bach; phê bình Rameau; Musikalisches Opfer; nhạc của Anna Amalia và Kirnberger; thư của A. Scarlatti; chỉnh âm và tranh luận với Marpurg.',
+        chapters: [
+          { slug: 'phan-ket-va-mau-nhac-kirnberger', focus: 'Galilei, Heinichen, Stölzel, C. P. E. Bach; tổng phổ 20 bè chỉ ba bè thật; Regula Bachii; Rameau; canon; Scarlatti, Capranica.' },
+          { slug: 'chinh-am-va-tranh-luan-marpurg-kirnberger', focus: 'Quãng 5 10935 : 16384; Euler, Lambert; bài điểm sách Marpurg 1776; "phản Rameau".' },
+        ],
+        exercises: [
+          'Chép năm bè cho một kết hoàn toàn theo luật năm bè của Bach, không nhân đôi dẫn âm, quãng 7, quãng 9.',
+          'Giải một canon trong Musikalisches Opfer từ bản ghi một dòng, rồi so với bản giải của Kirnberger.',
+          'Tính bằng cent độ lệch của quãng 5 10935 : 16384 so với quãng 5 thuần và quãng 5 bình quân.',
         ],
       },
     ],

@@ -215,7 +215,7 @@ function ScanFigure({ book, refs, caption }: { book: string; refs: string; capti
   }, [book, refs, key])
   const items = state?.key === key ? state.items : []
   if (!items.length) return null
-  const label = items.map((it) => scanLabel(book, it)).join('; ')
+  const label = [...new Set(items.map((it) => scanLabel(book, it)))].join('; ')
   return (
     <Figure caption={caption ? `${caption} *(${label})*` : label}>
       {items.map((it) => (

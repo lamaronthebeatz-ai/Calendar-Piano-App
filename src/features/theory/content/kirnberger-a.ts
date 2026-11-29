@@ -16,7 +16,7 @@ export const kirnbergerA: Article[] = [
     title: 'Hệ thống Kirnberger: nghệ thuật viết sạch trong âm nhạc',
     category: 'harmony',
     also: ['polyphony', 'musicology'],
-    aliases: ['hệ thống Kirnberger', 'Die Kunst des reinen Satzes', 'Kunst des reinen Satzes', 'The Art of Strict Musical Composition', 'Kirnberger 1774', 'Kirnberger 1771', 'lộ trình Kirnberger', 'reiner Satz'],
+    aliases: ['hệ thống Kirnberger', 'Die Kunst des reinen Satzes', 'Kunst des reinen Satzes', 'The Art of Strict Musical Composition', 'Kirnberger 1774', 'Kirnberger 1771', 'lộ trình Kirnberger', 'reiner Satz', 'Kirnberger Phần II'],
     summary: 'Trang mở đầu của loạt bài đọc thẳng từ Phần I *Die Kunst des reinen Satzes in der Musik* của Johann Philipp Kirnberger (bản 1774): cuốn sách và người viết, lời đề tặng Công chúa Anna Amalia, lời tựa về "sự tinh khiết cao nhất", sáu điểm của nghệ thuật soạn nhạc, mười một Abschnitt và Phụ lục, các thuật ngữ then chốt (nghịch âm chính yếu và ngẫu nhiên, lối viết nghiêm và lối viết tự do, bass nền), quan hệ với J. S. Bach và với Rameau, cùng lộ trình đọc trong thư viện.',
     refs: [KIRNBERGER_SRC, NDB, WIKI, MAINZ],
     body: `
@@ -104,6 +104,11 @@ Kirnberger cũng nói sách không chỉ nêu luật mà còn chỉ ra **lý do*
 3. Abschnitt 6 – 8 bàn về câu, kết và chuyển giọng, kèm các bảng chuyển giọng.
 4. Abschnitt 9 – 11 bàn về giai điệu và đối âm. Viết các chorale bốn bè như sách dặn, rồi mới viết đối âm hoa mỹ.
 5. Sau cùng đọc Phụ lục: phân tích một bản nhạc bằng bass nền, rồi làm như vậy với tác phẩm của các bậc thầy.
+6. **Phần II** (ba tập, 1776 – 1779) đọc theo cùng lối, ví dụ cắt từ bản quét riêng:
+   - Tập 1: [[dat-bass-cho-giai-dieu-kirnberger]] (bốn cách đặt bass, 26 bass cho một chorale), [[dieu-thuc-va-giong-kirnberger]] (điệu thức nhà thờ, ba lớp giọng), [[giai-dieu-troi-chay-kirnberger]] (bước giai điệu, tính cách các quãng), [[chuyen-dong-va-loai-nhip-kirnberger]] và [[nhip-dieu-va-cau-doan-kirnberger]] (chuyển động, loại nhịp, câu và đoạn).
+   - Tập 2: [[doi-am-kep-quang-tam-kirnberger]], [[doi-am-kep-quang-muoi-va-muoi-hai-kirnberger]], [[canon-va-nghe-thuat-doi-am-kirnberger]].
+   - Tập 3: [[phan-ket-va-mau-nhac-kirnberger]] (luật năm bè của Bach, phê bình Rameau, Musikalisches Opfer, thư của Scarlatti), [[chinh-am-va-tranh-luan-marpurg-kirnberger]].
+   - Ba tập này dừng ở đối âm kép: phần về fuga, hình thức và tính cách vũ khúc mà Kirnberger hứa ở lời tựa không có trong sách.
 
 Đây là một hệ riêng. Các bài trong loạt không trộn với [[hoa-am-truong-phai-nga-xo-viet|hoà âm Nga – Xô viết]] hay [[he-thong-albrechtsberger|Albrechtsberger]] mà chỉ có liên kết để đối chiếu. Vị trí của Kirnberger trong lịch sử lý thuyết: [[hoa-am-truong-phai-phuong-tay]].
 
