@@ -395,6 +395,7 @@ Bách khoa Britannica gọi sách năm 1790 là một bản tổng kết sáng s
 |---|---|---|
 | 1722 | [[Rameau]], *Traité de l'harmonie* | **Bè trầm gốc** (basse fondamentale), khái niệm [[the-dao-hop-am|thể đảo]] |
 | 1753 – 62 | C. P. E. Bach, *Versuch* | Đệm [[bass-so|bass số]] — nền của mọi bài tập hoà âm sau này |
+| 1771 – 79 | **Kirnberger**, *Die Kunst des reinen Satzes in der Musik* | Hai hợp âm gốc (hợp âm ba, hợp âm 7), nghịch âm chính yếu và ngẫu nhiên, bass nền, đối âm bắt đầu bằng bốn bè, lấy Bach làm mẫu — [[he-thong-kirnberger]] |
 | 1790 | **Albrechtsberger**, *Gründliche Anweisung* | Đối âm Fux, viết bè đúng luật, bass số; dạy Beethoven |
 | 1817 – 21 | Gottfried Weber | **Số La Mã**: chữ hoa – thường chỉ trưởng – thứ |
 | 1853 – 54 | **Simon Sechter**, *Die Grundsätze der musikalischen Komposition* | **Lý thuyết bậc** (Stufentheorie) — xem dưới |

@@ -390,6 +390,7 @@ Phân phối sai số **không đều**: các giọng gần Đô trong sáng hơ
 | Hệ | Cách chia |
 |---|---|
 | **Werckmeister III** (1691) | Bốn quãng 5 C–G, G–D, D–A, B–F♯ hẹp ¼ comma; tám quãng còn lại thuần |
+| **Kirnberger II** | Mọi quãng 5 thuần trừ D–A và A–E hẹp ½ comma (A nâng ½ comma), Fis–Cis hẹp khoảng 1/10 comma; chính Kirnberger trình bày năm 1774 — [[thang-am-va-chinh-am-kirnberger]] |
 | **Kirnberger III** | Bốn quãng 5 C–G–D–A–E hẹp ¼ comma syntonic (Đô – Mi thuần), một quãng hẹp một schisma, bảy quãng thuần |
 | **Vallotti** (dạng hiện đại) | Sáu quãng 5 F–C–G–D–A–E–B hẹp ⅙ comma Pythagore, sáu quãng thuần |
 | **Young II** (1799) | Như Vallotti dịch đi: C–G–D–A–E–B–F♯ hẹp ⅙ comma |

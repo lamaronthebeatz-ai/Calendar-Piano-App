@@ -4,6 +4,7 @@ import theory2Cover from '../../assets/covers/nhac-ly-co-ban-2.webp'
 import polyphonyCover from '../../assets/covers/phuc-dieu-nghiem-khac.webp'
 import fuxCover from '../../assets/covers/doi-am-fux.webp'
 import albrechtsbergerCover from '../../assets/covers/albrechtsberger.webp'
+import kirnbergerCover from '../../assets/covers/kirnberger.webp'
 import formCover from '../../assets/covers/hinh-thuc-am-nhac.webp'
 import analysisCover from '../../assets/covers/phan-tich-tac-pham.webp'
 import neuhausCover from '../../assets/covers/neuhaus.webp'
@@ -978,6 +979,117 @@ Cuốn này dạy **phức điệu nghiêm khắc** — lối viết nhiều bè
         exercises: [
           'Dùng bảng tra để chấm lại mọi bài tập đã làm trong sách.',
           'Tự viết một bảng so sánh: những chỗ Albrechtsberger nói rõ là khác Fux, và những chỗ ông giữ nguyên.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'kirnberger',
+    title: 'Nghệ Thuật Viết Sạch Trong Âm Nhạc',
+    volume: 'J. Ph. Kirnberger',
+    subtitle: 'Phần I cuốn Die Kunst des reinen Satzes in der Musik (Berlin & Königsberg, 1774): âm giai và chỉnh âm, quãng, hợp âm, nghịch âm chính yếu và ngẫu nhiên, câu và kết, chuyển giọng, giai điệu, đối âm đơn và hoa mỹ, phân tích bằng bass nền — kèm gần 500 thí dụ cắt từ bản in gốc.',
+    author: 'Lamar',
+    audience: 'Đã học xong Nhạc Lý Cơ Bản · đọc được khoá Sol và khoá Fa',
+    hue: 30,
+    glyph: '𝄢',
+    coverImage: kirnbergerCover,
+    preface: `
+**Johann Philipp Kirnberger** (1721 – 1783), nhạc sĩ cung đình và thầy dạy sáng tác của Công chúa Anna Amalia nước Phổ, viết *Die Kunst des reinen Satzes in der Musik* ("nghệ thuật viết sạch trong âm nhạc") để dạy viết hoà âm và đối âm "sạch nhất", dựa trên nguyên lý và trên tác phẩm của các bậc thầy, đứng đầu là J. S. Bach. Cuốn sách này đọc theo **Phần I**, bản Berlin – Königsberg 1774, thuộc phạm vi công cộng.
+
+## Hệ thống của sách
+- **Phần I** giới thiệu cuốn sách và người viết.
+- **Phần II – III** theo Abschnitt 1 – 5: âm giai và chỉnh âm, quãng, hợp âm, luật nhân đôi, hợp âm 7, nốt treo, lối viết nghiêm và lối viết tự do.
+- **Phần IV** theo Abschnitt 6 – 8: câu hoà âm, kết, chuyển giọng gần và xa, enharmonic.
+- **Phần V** theo Abschnitt 9 – 11: giai điệu, đối âm đơn từ hai đến sáu bè, đối âm hoa mỹ, nhịp và vũ khúc, chorale và aria.
+- **Phần VI** là Phụ lục của Kirnberger: phân tích một bản đàn phím bằng **bass nền** (chỉ hợp âm ba và hợp âm 7).
+- Thí dụ nhạc trong mỗi bài là **ảnh cắt từ bản in 1774**, đặt đúng chỗ sách bàn đến. Mọi luật ghi theo sách, kèm số trang bản in; câu trích là bản dịch sát từ tiếng Đức. Chỗ bản in sai, chỗ OCR không đọc chắc, chỗ là ý kiến riêng của Kirnberger đều ghi rõ trong bài.
+- Đây là một hệ riêng: không trộn với *Hoà Âm Cổ Điển* (trường phái Nga – Xô viết), *Bass Đi Liên Tục, Hoà Âm và Sáng Tác* (Albrechtsberger) hay *Những Bước Lên Đỉnh Parnassus* (Fux), chỉ có liên kết để đối chiếu.
+
+## Cách đọc
+1. Học trên **bàn phím**: chơi mọi thí dụ trong bài, nghe từng chỗ ông gọi là "cứng", "khó chịu", rồi chơi cách sửa.
+2. Đọc kỹ bốn **bảng gấp** hợp âm ở Phần II: chúng là bản đồ của toàn bộ hoà âm trong sách.
+3. Ở Phần V, viết chorale **bốn bè trước**, như Kirnberger dặn, rồi mới viết ba, hai bè và đối âm hoa mỹ.
+4. Cuối cùng làm như Phụ lục: chép bass nền dưới một bản nhạc của Bach hay Händel.
+5. Làm bài tập ôn tập cuối mỗi phần; câu hỏi ôn tập cuối bài có đáp án ở cuối sách.
+`,
+    parts: [
+      {
+        title: 'Nhập môn: cuốn sách và người viết',
+        intro: 'Ấn bản 1774, lời đề tặng Anna Amalia, lời tựa về sự tinh khiết cao nhất, sáu điểm của nghệ thuật soạn nhạc, mười một Abschnitt, thuật ngữ, quan hệ với Bach và Rameau.',
+        chapters: [
+          { slug: 'he-thong-kirnberger', focus: 'Ấn bản, tiểu sử, lời tựa, sáu điểm, cấu trúc, thuật ngữ, ý xuyên suốt, lộ trình.' },
+          { slug: 'hoa-am-truong-phai-phuong-tay', focus: 'Kirnberger trong dòng lý thuyết hoà âm phương Tây.' },
+        ],
+        exercises: [
+          'Lập bảng thuật ngữ Đức của sách (reiner Satz, Verwechslung, wesentliche/zufällige Dißonanz, Grundbaß, Periode, Ausweichung…) với nghĩa trong loạt bài, rồi tự kiểm bằng bài mở đầu.',
+          'Tóm tắt trong năm câu vì sao Kirnberger đòi "sự tinh khiết cao nhất" ở người mới học, dù chính các bậc thầy vẫn lệch luật.',
+        ],
+      },
+      {
+        title: 'Âm giai, quãng và hợp âm',
+        intro: 'Abschnitt 1 – 3: âm giai theo chiều dài dây, dẫn âm, chỉnh âm Kirnberger; quãng, thuận – nghịch và âm "i"; hợp âm thuận, nghịch âm ngẫu nhiên và chính yếu, bốn bảng hợp âm.',
+        chapters: [
+          { slug: 'thang-am-va-chinh-am-kirnberger', focus: 'Chiều dài dây, chia điều hoà – số học, dẫn âm, phản đối bình quân, chỉnh âm chỉ nâng A nửa comma.' },
+          { slug: 'quang-va-thuan-nghich-kirnberger', focus: 'Điệu thức xưa, hai bảng gấp, danh mục quãng, thuận nghịch theo tỉ lệ, âm 4 : 7.' },
+          { slug: 'hop-am-va-nghich-am-kirnberger', focus: 'Hợp âm ba và thể đảo; nốt treo ra đời; quãng 7 xác định giọng; bốn bảng hợp âm.' },
+        ],
+        exercises: [
+          'Tính chiều dài dây của mọi âm trong chỉnh âm Kirnberger với C = 120 cm; đánh dấu quãng 5 nào không thuần.',
+          'Chơi thí dụ C – G – (F) của Abschnitt 3 hai lần: không có quãng 7 và có quãng 7; viết lại bằng lời vì sao quãng 7 "xác định giọng".',
+          'Chép một hàng của mỗi bảng gấp hợp âm sang khoá Sol – Fa hiện đại và ghi tên bậc dưới mỗi hợp âm.',
+        ],
+      },
+      {
+        title: 'Hoà âm thực hành',
+        intro: 'Abschnitt 4 – 5: luật nhân đôi, hợp âm 6 và 6/4 thuận, hợp âm 7 và thể đảo, nốt treo quãng 4 và quãng 9, lối viết nghiêm và lối viết tự do.',
+        chapters: [
+          { slug: 'hop-am-ba-va-hop-am-sau-kirnberger', focus: 'Không nhân đôi dẫn âm; hợp âm ba giảm; khi nào lấy quãng 8 trên hợp âm 6; 6/4 thuận và 6/4 nghịch.' },
+          { slug: 'hop-am-bay-va-not-treo-kirnberger', focus: 'Hai tác dụng của quãng 7; quãng 7 không thật; ba thể đảo; nốt treo như nhịp thơ ngắt giữa từ.' },
+          { slug: 'loi-viet-tu-do-kirnberger', focus: 'Lối nghiêm và lối galant; sáu chỗ lệch; giải quyết ở bè khác, bỏ giải quyết; hợp âm 7 giảm.' },
+        ],
+        exercises: [
+          'Viết bốn bè cho chuỗi C – F – G7 – C ở ba giọng, không nhân đôi dẫn âm; rồi cố ý nhân đôi để nghe quãng 8 cấm.',
+          'Viết một chuỗi hợp âm 6 đi bậc tám ô, xen kẽ nhân đôi quãng 6 và quãng 3, thêm nốt treo ở ô chẵn.',
+          'Lấy một đoạn ở lối nghiêm trong bài và viết lại theo lối tự do: giải quyết quãng 7 ở bass, rồi bỏ qua một hợp âm giải quyết.',
+        ],
+      },
+      {
+        title: 'Câu, kết và chuyển giọng',
+        intro: 'Abschnitt 6 – 8: hợp âm như từ, câu như câu nói; kết trọn, nửa, gãy; năm giọng gần, bảng chuyển giọng nhanh nhất; giọng xa, đổi vai âm bass, enharmonic qua hợp âm 7 giảm.',
+        chapters: [
+          { slug: 'cau-va-ket-kirnberger', focus: 'Ba cách nối chặt; kết trọn, kết kép, Inganno, sixte ajoutée; câu dài trên hai hợp âm.' },
+          { slug: 'chuyen-giong-kirnberger', focus: 'Tính cách của giọng; bảng họ hàng; âm lạ báo giọng mới; bảng chuyển giọng; bảy luật chung.' },
+          { slug: 'chuyen-giong-xa-kirnberger', focus: 'Giọng phụ thành giọng chính; bảng giọng xa; đổi vai âm bass; bốn âm gốc của hợp âm 7 giảm.' },
+        ],
+        exercises: [
+          'Viết một câu tám ô ở C dur chỉ trên hai hợp âm C và G7 mà không đơn điệu, chia bằng một nửa kết và một kết trọn.',
+          'Theo bảng chuyển giọng nhanh nhất, viết sáu bước chuyển từ hợp âm bậc 4 của G dur sang năm giọng gần của G dur.',
+          'Từ hợp âm 7 giảm h – d – f – as, viết bốn kết vào bốn giọng khác nhau bằng cách đổi tên một âm.',
+        ],
+      },
+      {
+        title: 'Giai điệu và đối âm',
+        intro: 'Abschnitt 9 – 11: bước cấm và đối nghịch chéo; đối âm đơn bốn, ba, hai, nhiều bè và chorale mẫu; giai điệu như bước đi, nhịp và vũ khúc, rải và nốt lướt, chorale của Anna Amalia, "mỗi aria là một chorale".',
+        chapters: [
+          { slug: 'giai-dieu-va-nghich-cheo-kirnberger', focus: 'Không đi bằng quãng tăng trừ khi tới dẫn âm; quãng giảm; quãng 3 lớn song song.' },
+          { slug: 'doi-am-don-kirnberger', focus: 'Bắt đầu bằng bốn bè; xếp theo bồi âm; chống đơn điệu; Bach và mỗi bè một giai điệu; ba, hai, nhiều bè.' },
+          { slug: 'doi-am-hoa-my-kirnberger', focus: 'Bước và ô nhịp; rải, nốt lướt đều – không đều, contretems; tempo vũ khúc; chorale, aria.' },
+        ],
+        exercises: [
+          'Viết alto và tenor cho soprano và bass của một chorale của Bach (như Kirnberger đề nghị), rồi so với bản gốc.',
+          'Viết bốn bè cho thí dụ chuỗi quãng 3 cuối Abschnitt 9 mà không có quãng 5, 8 cấm.',
+          'Lấy một aria Händel quen thuộc, bỏ hết nốt trang trí, viết lại "chorale" còn lại và đặt hoà âm bốn bè.',
+        ],
+      },
+      {
+        title: 'Phụ lục: phân tích bằng bass nền',
+        intro: 'Phụ lục của Kirnberger: một bản đàn phím với ba dòng phân tích; "chỉ có hai hợp âm gốc"; phê bình Rameau.',
+        chapters: [
+          { slug: 'bass-nen-va-phu-luc-kirnberger', focus: 'Ba dòng phân tích; hợp âm ba và hợp âm 7 là hai hợp âm gốc duy nhất; sixte ajoutée; cách tự làm.' },
+        ],
+        exercises: [
+          'Chép bass nền, dòng nốt treo và Generalbaß cho 16 ô đầu một prelude của Bach theo đúng lối Phụ lục.',
+          'Tìm trong bản phụ lục ba chỗ nốt lướt không đều và giải thích vì sao bass nền không đặt hợp âm trên chúng.',
         ],
       },
     ],

@@ -16,7 +16,7 @@ Mỗi dòng: quyết định · khi nào · ghi chú. Lamar đổi ý thì sửa
 - Soạn nhạc: tablet = bàn phím piano tràn ngang + thanh công cụ trên phím; máy tính = bảng công cụ + phím tắt giống MuseScore 4; thu bằng 3 cách (phím ảo, micro, line-in) — 11/2026.
 
 ## Nội dung thư viện
-- Kiến thức từ sách mới **gộp vào bài cùng chủ đề** (`## Theo sách gốc …`), không tạo loạt bài theo từng cuốn — trừ khi Lamar yêu cầu.
+- Kiến thức từ sách mới **gộp vào bài cùng chủ đề** (`## Theo sách gốc …`), không tạo loạt bài theo từng cuốn — trừ khi Lamar yêu cầu. (29/11) Kirnberger *Die Kunst des reinen Satzes*: Lamar yêu cầu đưa vào tủ sách, làm thật kỹ, cắt dán ví dụ và tạo bài lý thuyết riêng → loạt bài `*-kirnberger` + sách `kirnberger`.
 - Thí dụ sách: **cắt ảnh từ scan** (`::scan`), không khắc LilyPond.
 - Thuật ngữ: không có TCVN 14301:2024 → tên Việt = tên bài, ngoại ngữ = nhãn Wikidata.
 - Tiểu luận Scriabin trong tủ sách là công trình hoàn chỉnh (giọng "chúng tôi", `Book.essay`); ch. 1 dùng ký hiệu Nga – Xô viết, ch. 2–4 ghi bậc cụ thể.

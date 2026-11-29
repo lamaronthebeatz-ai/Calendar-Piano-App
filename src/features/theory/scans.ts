@@ -15,6 +15,7 @@ export const SCAN_BOOKS: Record<string, { source: string; url: string; unit: 'ex
   neuhaus: { source: 'Neuhaus, The Art of Piano Playing (Kahn & Averill, 1993)', url: '', unit: 'fig', small: 0.5 },
   taneev: { source: 'Phạm Tú Hương, Phức điệu nghiêm khắc (Nhạc viện Hà Nội, 1991)', url: '', unit: 'ex', exWord: 'Thí dụ' },
   rimsky: { source: 'Rimsky-Korsakov, Практический учебник гармонии (Lan\' – Planeta muzyki, 2014)', url: '', unit: 'ex' },
+  kirnberger: { source: 'Kirnberger, Die Kunst des reinen Satzes in der Musik, Phần I (Berlin & Königsberg, 1774)', url: 'https://archive.org/details/diekunstdesreine00kirn', unit: 'ex' },
   scriabin2: { source: 'Scriabin, Sonate-Fantaisie Op. 19 (Belaieff, 1898)', url: 'https://imslp.org/wiki/Piano_Sonata_No.2,_Op.19_(Scriabin,_Aleksandr)', unit: 'page', v: 2 },
 }
 
@@ -25,6 +26,7 @@ const loaders: Record<string, () => Promise<{ default: ScanItem[] }>> = {
   neuhaus: () => import('./scans/neuhaus.json'),
   scriabin2: () => import('./scans/scriabin2.json'),
   rimsky: () => import('./scans/rimsky.json'),
+  kirnberger: () => import('./scans/kirnberger.json'),
 }
 const cache = new Map<string, Promise<ScanItem[]>>()
 export function loadScans(book: string): Promise<ScanItem[]> {
