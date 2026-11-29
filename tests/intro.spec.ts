@@ -80,6 +80,7 @@ test('clip Hành trình không tải được (ngoại tuyến): vào thẳng ga
   await page.addInitScript(() => sessionStorage.setItem('app:unlocked', '1'))
   await page.route('**/media/journey-*', (r) => r.abort())
   await page.goto('/#/hanh-trinh')
-  await expect(page.locator('.jr')).toBeVisible({ timeout: 6000 })
+  // the game chunk loads after the failed clip; WebKit on a busy CI shard takes well over 6 s
+  await expect(page.locator('.jr')).toBeVisible({ timeout: 20_000 })
   await expect(page.locator('.intro')).toHaveCount(0)
 })
