@@ -1152,6 +1152,37 @@ Cuốn này dạy **phức điệu nghiêm khắc** — lối viết nhiều bè
     ],
   },
   {
+    id: 'thu-beethoven',
+    essay: true,
+    title: 'Thư Của Beethoven',
+    volume: '1790 – 1826',
+    subtitle: 'Toàn bộ 476 bức thư trong bộ Beethoven’s Letters của Lady Wallace (1866), dịch trọn từng bức từ nguyên văn tiếng Đức trong Briefe Beethovens của Ludwig Nohl (1865) và thư gửi Đại công tước Rudolph của Ludwig von Köchel (1865), kèm chú thích của người biên tập.',
+    author: 'Ludwig van Beethoven · Lamar dịch',
+    audience: 'Người học và nghiên cứu âm nhạc, người yêu nhạc Beethoven',
+    hue: 18,
+    glyph: '✉',
+    preface: `
+Đây là thư từ của **Ludwig van Beethoven**: thư gửi bạn bè thời Bonn, gửi các nhà xuất bản, gửi người bảo trợ và học trò là Đại công tước Rudolph, gửi các em trai và cháu Karl, gửi những người phụ nữ ông yêu; cùng những mẩu giấy, lời đề tặng, lời rao và Di chúc Heiligenstadt.
+
+## Bản dịch
+- Thứ tự và số thư theo bộ *Beethoven’s Letters (1790 – 1826)* của Lady Wallace (London, 1866), gồm 476 bức.
+- **Lời thư dịch thẳng từ nguyên văn tiếng Đức** trong *Briefe Beethovens* của Ludwig Nohl (Stuttgart, 1865) và *Drei und achtzig neu aufgefundene Original-Briefe… an den Erzherzog Rudolph* của Ludwig von Köchel (Vienna, 1865). Bản tiếng Anh chỉ dùng để đối chiếu.
+- Dịch trọn từng bức, giữ nhịp câu, gạch ngang và lối nói của Beethoven; không tóm tắt, không viết lại. Chú thích của Nohl và Köchel dịch đầy đủ; ghi chú của người biên soạn dựa trên nghiên cứu về sau và có nguồn.
+- Cách dịch, cách xưng hô, tiền tệ và thuật ngữ âm nhạc thời ấy được giải thích ở bài mở đầu.
+
+## Tiến độ
+Sách đang được dịch theo từng đợt, mỗi đợt một chặng đời Beethoven. Các phần dưới đây là những thư đã dịch xong.
+`,
+    parts: [
+      { title: 'Mở đầu', intro: 'Cách dịch; lời tựa của Lady Wallace và của Ludwig Nohl.', chapters: [
+        { slug: 'thu-beethoven-loi-tua', focus: 'Cách dịch, xưng hô, thuật ngữ; hai lời tựa.' },
+      ], exercises: [] },
+      { title: 'Bonn và những năm đầu ở Vienna (1783 – 1802)', intro: 'Thư 1 – 26: từ lời đề tặng năm 11 tuổi đến Di chúc Heiligenstadt.', chapters: [
+        { slug: 'thu-beethoven-1783-1802', focus: 'Thư 1 – 26.' },
+      ], exercises: [] },
+    ],
+  },
+  {
     id: 'hinh-thuc-am-nhac',
     title: 'Hình Thức Âm Nhạc',
     volume: 'Trường phái Nga – Xô viết',

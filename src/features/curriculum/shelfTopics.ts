@@ -67,6 +67,13 @@ const TOPICS: { id: string; short: string; title: string; blurb: string; ids: st
     ids: ['hanslick', 'schopenhauer'],
   },
   {
+    id: 'tu-lieu',
+    short: 'Tư liệu gốc',
+    title: 'Thư từ và tư liệu gốc',
+    blurb: 'Những văn bản do chính nhà soạn nhạc viết, dịch trọn từ nguyên bản.',
+    ids: ['thu-beethoven'],
+  },
+  {
     id: 'nghe-nhac',
     short: 'Nghề âm nhạc',
     title: 'Nghề âm nhạc',

@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { CURATED_BY_ID, shortCite } from '../sources/data'
 import { titleOf, useBrainNotes } from '../brain/store'
 import { useProjects } from '../research/store'
@@ -493,7 +493,7 @@ const cells = (row: string) => row.split(PIPE).slice(1, -1).map((c) => c.trim())
 /** Renders an article body: groups consecutive lines of the same kind into blocks. */
 /** `sections`: render only the text before the (n+1)-th `##` heading — the reader shows a long chapter's start first and adds the rest while idle. */
 export function Markup({ source, sections = Infinity }: { source: string; sections?: number }) {
-  let block = null as { kind: 'p' | 'li' | 'ol' | 'tr'; lines: string[]; start?: number } | null
+  let block = null as { kind: 'p' | 'li' | 'ol' | 'tr' | 'sig' | 'br'; lines: string[]; start?: number } | null
   const out: ReactNode[] = []
   const lines = source.trim().split('\n').map((l) => l.trim())
   let section = 0 // h2 ids match the order of headings(), which feeds the table of contents
@@ -504,6 +504,13 @@ export function Markup({ source, sections = Infinity }: { source: string; sectio
     if (b) {
       const k = out.length
       if (b.kind === 'p') out.push(<p key={k}><Inline text={b.lines.join(' ')} /></p>)
+      // Lines kept as written: `~ ` the closing and signature of a letter (set right), `/ ` verse, addresses, dates.
+      if (b.kind === 'sig' || b.kind === 'br')
+        out.push(
+          <p key={k} className={b.kind === 'sig' ? 'text-right' : undefined}>
+            {b.lines.map((l, i) => <Fragment key={i}>{i > 0 && <br />}<Inline text={l} /></Fragment>)}
+          </p>,
+        )
       if (b.kind === 'li')
         out.push(
           <ul key={k} className="list-disc space-y-1.5 pl-5">
@@ -543,7 +550,7 @@ export function Markup({ source, sections = Infinity }: { source: string; sectio
   for (const line of lines) {
     if (line.startsWith('## ') && section >= sections) break
     const num = /^(\d+)\. /.exec(line)
-    const kind = line.startsWith('- ') ? 'li' : num ? 'ol' : line.startsWith('|') ? 'tr' : 'p'
+    const kind = line.startsWith('- ') ? 'li' : num ? 'ol' : line.startsWith('|') ? 'tr' : line.startsWith('~ ') ? 'sig' : line.startsWith('/ ') ? 'br' : 'p'
     if (!line || line.startsWith('## ') || line.startsWith('### ') || line.startsWith('::') || block?.kind !== kind) flush()
     if (!line) continue
     // Sub-headings stay out of the table of contents, so they take no section id.
@@ -560,7 +567,7 @@ export function Markup({ source, sections = Infinity }: { source: string; sectio
         </h2>,
       )
     else if (line.startsWith('::')) out.push(<Directive key={out.length} line={line} />)
-    else (block ??= { kind, lines: [], start: num ? Number(num[1]) : undefined }).lines.push(kind === 'li' ? line.slice(2) : num ? line.slice(num[0].length) : line)
+    else (block ??= { kind, lines: [], start: num ? Number(num[1]) : undefined }).lines.push(kind === 'li' || kind === 'sig' || kind === 'br' ? line.slice(2) : num ? line.slice(num[0].length) : line)
   }
   flush()
 
