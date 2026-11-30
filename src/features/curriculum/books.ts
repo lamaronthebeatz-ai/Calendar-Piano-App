@@ -1198,6 +1198,9 @@ Sách đang được dịch theo từng đợt, mỗi đợt một chặng đờ
       { title: 'Người giám hộ của cháu Karl (1816)', intro: 'Thư 163 – 190: oratorio cho Hội Bạn nhạc, Milder-Hauptmann và một vở opera cho Berlin, Czerny, Ries và Neate ở London, trường nội trú Giannatasio del Rio và "Nữ hoàng Bóng đêm", biên nhận gửi Birchall, thư cuối gửi Kauka.', chapters: [
         { slug: 'thu-beethoven-1816', focus: 'Thư 163 – 190.' },
       ], exercises: [] },
+      { title: 'Nhà cửa, người hầu và chiếc máy nhịp (cuối 1816 – đầu 1817)', intro: 'Thư 191 – 215: Birchall, trình bày với Toà Thị chính về việc giám hộ, đề tặng Tứ tấu Op. 95 cho Zmeskall, thư gửi bà Streicher về người hầu, thư gửi Mosel về máy nhịp Mälzel, "quân lệnh" gửi Steiner đòi chữ Hammerklavier.', chapters: [
+        { slug: 'thu-beethoven-1816-1817', focus: 'Thư 191 – 215.' },
+      ], exercises: [] },
     ],
   },
   {
