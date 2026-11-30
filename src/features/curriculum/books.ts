@@ -1195,6 +1195,9 @@ Sách đang được dịch theo từng đợt, mỗi đợt một chặng đờ
       { title: 'Vụ kiện nhà Kinsky, London và cái chết của em trai Carl (1815)', intro: 'Thư 140 – 162: thư gửi luật sư Kauka và đơn gửi Toà án Landrecht về lương nhà Kinsky, canon tặng Spohr, chào bán tác phẩm sang London qua Salomon và Birchall, xin chỗ ở cho nghệ sĩ cello Kraft, tin em trai Carl mất.', chapters: [
         { slug: 'thu-beethoven-1815', focus: 'Thư 140 – 162.' },
       ], exercises: [] },
+      { title: 'Người giám hộ của cháu Karl (1816)', intro: 'Thư 163 – 190: oratorio cho Hội Bạn nhạc, Milder-Hauptmann và một vở opera cho Berlin, Czerny, Ries và Neate ở London, trường nội trú Giannatasio del Rio và "Nữ hoàng Bóng đêm", biên nhận gửi Birchall, thư cuối gửi Kauka.', chapters: [
+        { slug: 'thu-beethoven-1816', focus: 'Thư 163 – 190.' },
+      ], exercises: [] },
     ],
   },
   {
