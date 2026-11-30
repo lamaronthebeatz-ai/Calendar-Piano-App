@@ -1186,6 +1186,9 @@ Sách đang được dịch theo từng đợt, mỗi đợt một chặng đờ
       { title: 'Chiến tranh, Bettina và Teplitz (1809 – 1812)', intro: 'Thư 51 – 93: Zmeskall và quán Thiên Nga, thư xin giấy khai sinh, ba bức thư gửi Bettina, nhạc từ thiện cho Graz, gặp Goethe ở Teplitz.', chapters: [
         { slug: 'thu-beethoven-1809-1812', focus: 'Thư 51 – 93.' },
       ], exercises: [] },
+      { title: 'Lương nhà Kinsky và buổi hoà nhạc Vittoria (1812 – 1813)', intro: 'Thư 94 – 116: đơn gửi Công nương Kinsky, Rode, nhà Lobkowitz, xin hội trường Đại học, lời cảm ơn sau buổi hoà nhạc ra mắt Giao hưởng cung La và Trận Vittoria.', chapters: [
+        { slug: 'thu-beethoven-1812-1813', focus: 'Thư 94 – 116.' },
+      ], exercises: [] },
     ],
   },
   {

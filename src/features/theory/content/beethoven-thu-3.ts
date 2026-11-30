@@ -56,7 +56,7 @@ Tôi có cảm tưởng, Z. thân mến, rằng sau chiến tranh, nếu nó th�
 
 Nếu tôi không đến, Z. thân mến, điều dễ xảy ra, thì ông xin bà Nam tước von [không đọc được]! để lại cho ông bè đàn phím của mấy bản tam tấu, rồi làm ơn gửi chúng cho tôi cùng các bè khác ngay trong hôm nay.
 
-Vội vàng, Beethoven của ông.
+~ Vội vàng, Beethoven của ông.
 
 - *Chú thích của Nohl:* Ngày 16 tháng 4 năm 1809. "Mấy bản tam tấu" có lẽ là các Trio Op. 70 đề tặng bá tước phu nhân Erdődy.
 
