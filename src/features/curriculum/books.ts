@@ -1189,6 +1189,9 @@ Sách đang được dịch theo từng đợt, mỗi đợt một chặng đờ
       { title: 'Lương nhà Kinsky và buổi hoà nhạc Vittoria (1812 – 1813)', intro: 'Thư 94 – 116: đơn gửi Công nương Kinsky, Rode, nhà Lobkowitz, xin hội trường Đại học, lời cảm ơn sau buổi hoà nhạc ra mắt Giao hưởng cung La và Trận Vittoria.', chapters: [
         { slug: 'thu-beethoven-1812-1813', focus: 'Thư 94 – 116.' },
       ], exercises: [] },
+      { title: 'Fidelio dựng lại, vụ Mälzel và Hội nghị Vienna (1814)', intro: 'Thư 117 – 139: Germania, sửa Fidelio cùng Treitschke, bản khai và lời kêu gọi về Mälzel, luật sư Kauka, cantata Khoảnh khắc vinh quang, Trio cung Si giáng.', chapters: [
+        { slug: 'thu-beethoven-1814', focus: 'Thư 117 – 139.' },
+      ], exercises: [] },
     ],
   },
   {
