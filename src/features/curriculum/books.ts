@@ -1201,6 +1201,9 @@ Sách đang được dịch theo từng đợt, mỗi đợt một chặng đờ
       { title: 'Nhà cửa, người hầu và chiếc máy nhịp (cuối 1816 – đầu 1817)', intro: 'Thư 191 – 215: Birchall, trình bày với Toà Thị chính về việc giám hộ, đề tặng Tứ tấu Op. 95 cho Zmeskall, thư gửi bà Streicher về người hầu, thư gửi Mosel về máy nhịp Mälzel, "quân lệnh" gửi Steiner đòi chữ Hammerklavier.', chapters: [
         { slug: 'thu-beethoven-1816-1817', focus: 'Thư 191 – 215.' },
       ], exercises: [] },
+      { title: 'Czerny dạy Karl, lời mời của Hội Philharmonic London (1817)', intro: 'Thư 216 – 245: Steiner và Haslinger, Sonata Op. 101 tặng Dorothea Ertmann, việc học của Karl, thư gửi Czerny về cách dạy đàn, mùa hè ốm ở Nussdorf, các điều kiện sang London viết hai giao hưởng, bìa Ngũ tấu Op. 104.', chapters: [
+        { slug: 'thu-beethoven-1817', focus: 'Thư 216 – 245.' },
+      ], exercises: [] },
     ],
   },
   {
