@@ -340,8 +340,8 @@ Giờ tớ sống dễ chịu hơn đôi chút, vì tớ đã ra gặp người 
 Các cậu sẽ thấy tớ hạnh phúc đến mức mà cõi đời này dành cho tớ, không phải bất hạnh. — Không, tớ không chịu nổi điều đó, tớ sẽ nắm lấy họng số phận; chắc chắn nó sẽ không bẻ gục tớ hoàn toàn. — Ôi thật đẹp biết bao, sống cuộc đời gấp nghìn lần! — Một cuộc sống lặng lẽ, không, tớ cảm thấy tớ không còn sinh ra cho nó.
 
 Cậu viết cho tớ càng sớm càng tốt nhé. — Các cậu lo sao cho Steffen [von Breuning] quyết định nhận một chức vụ ở đâu đó trong Dòng Hiệp sĩ Teuton. Cuộc sống ở đây gắn với quá nhiều vất vả cho sức khoẻ của anh ấy. Lại thêm anh ấy sống cô độc đến mức tớ chẳng thấy anh ấy định tiến lên thế nào. Cậu biết ở đây ra sao; tớ không muốn nói rằng gặp gỡ người ta sẽ làm anh ấy bớt mệt mỏi; người ta cũng chẳng thuyết phục được anh ấy đi đâu. — Có lần cách đây ít lâu tớ tổ chức chơi nhạc ở nhà; anh bạn Steffen của chúng ta vẫn không đến. — Cậu khuyên anh ấy bình tâm và điềm tĩnh hơn, tớ cũng đã dùng mọi cách rồi; không có những điều ấy anh ấy chẳng bao giờ hạnh phúc hay khoẻ mạnh được. — Trong thư sau cậu viết cho tớ biết có sao không nếu tớ gửi cậu thật nhiều nhạc của tớ; dĩ nhiên những gì cậu không dùng thì có thể bán đi, như thế là có tiền cước — cả bức chân dung của tớ nữa. Mọi điều tốt đẹp và chân thành gửi Lorchen — cả mẹ — cả Christoph. — Cậu vẫn yêu tớ một chút chứ? hãy tin chắc vào tình yêu này (của tớ) cũng như vào tình bạn
-/ của Beethoven
-/ của cậu.
+~ của Beethoven
+~ của cậu.
 
 - *Chú thích của Nohl:* *Ghi chép tiểu sử* của Wegeler ghi rõ năm 1801 là ngày của bức thư; nhưng vì nhiều lý do thực tế, sẽ được trình bày sau, tôi hoàn toàn không tin rằng thư được viết vào năm nào khác ngoài 1800.
 - *Chú thích của Nohl (về câu "giấc ngủ"):* "Ngủ nhiều cũng có hại" là một câu được Beethoven gạch đậm trong cuốn *Odyssey* (XV, 393) nằm trong di sản Beethoven của Schindler.

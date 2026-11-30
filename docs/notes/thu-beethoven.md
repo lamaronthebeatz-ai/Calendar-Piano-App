@@ -19,3 +19,4 @@ Lamar yêu cầu (30/11): lấy cuốn thư Beethoven trên Internet Archive, **
 
 ## Tiến độ
 - Đợt 1 (30/11): lời tựa Wallace + Nohl; thư 1 – 26 (`thu-beethoven-1783-1802`). Nohl OCR: thư 27 bắt đầu ~dòng 3290 của `nohl.txt` ("27. Anzeige").
+- Đợt 2 (30/11): thư 27 – 50 (`thu-beethoven-1802-1808`), Wallace = Nohl. Thư 51 ("Ihre Freunde, mein Lieber") ở dòng ~4505 của `nohl.txt`.

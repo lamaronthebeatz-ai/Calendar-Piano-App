@@ -1180,6 +1180,9 @@ Sách đang được dịch theo từng đợt, mỗi đợt một chặng đờ
       { title: 'Bonn và những năm đầu ở Vienna (1783 – 1802)', intro: 'Thư 1 – 26: từ lời đề tặng năm 11 tuổi đến Di chúc Heiligenstadt.', chapters: [
         { slug: 'thu-beethoven-1783-1802', focus: 'Thư 1 – 26.' },
       ], exercises: [] },
+      { title: 'Eroica, Fidelio và lời mời đi Westfalen (1802 – 1808)', intro: 'Thư 27 – 50: lời rao về bản chuyển soạn và in lậu, thư gửi Ries, Fidelio, đơn gửi các nhà hát triều đình, hợp đồng 4000 gulden.', chapters: [
+        { slug: 'thu-beethoven-1802-1808', focus: 'Thư 27 – 50.' },
+      ], exercises: [] },
     ],
   },
   {
