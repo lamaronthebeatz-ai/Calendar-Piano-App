@@ -54,8 +54,8 @@ Chuyện vở opera là chuyện vất vả nhất trên đời, — và — g�
 
 Tôi xin ông, T. thân mến, gửi tôi tổng phổ bài ca [trong *Fidelio*: "Geld ist eine schöne Sache" (Tiền là thứ đẹp đẽ)], để nốt chen thêm có thể được viết ra trong mọi nhạc cụ, — ngoài ra tôi chẳng hề phật lòng nếu ông muốn để Gyrowetz hay bất kỳ ai, Weinmüller [ca sĩ vai Rocco] thì tôi thích nhất, viết thêm vào; về chuyện này tôi hoàn toàn không đòi hỏi gì; nhưng tôi không chịu để người khác, dù là ai, sửa tác phẩm của tôi.
 
-/ Với lòng kính trọng
-/ Beethoven, kẻ tận tuỵ nhất của ông.
+~ Với lòng kính trọng
+~ Beethoven, kẻ tận tuỵ nhất của ông.
 
 - *Chú thích của Nohl:* Theo tạp chí *Signale für die musikalische Welt* năm 1856.
 

@@ -1192,6 +1192,9 @@ Sách đang được dịch theo từng đợt, mỗi đợt một chặng đờ
       { title: 'Fidelio dựng lại, vụ Mälzel và Hội nghị Vienna (1814)', intro: 'Thư 117 – 139: Germania, sửa Fidelio cùng Treitschke, bản khai và lời kêu gọi về Mälzel, luật sư Kauka, cantata Khoảnh khắc vinh quang, Trio cung Si giáng.', chapters: [
         { slug: 'thu-beethoven-1814', focus: 'Thư 117 – 139.' },
       ], exercises: [] },
+      { title: 'Vụ kiện nhà Kinsky, London và cái chết của em trai Carl (1815)', intro: 'Thư 140 – 162: thư gửi luật sư Kauka và đơn gửi Toà án Landrecht về lương nhà Kinsky, canon tặng Spohr, chào bán tác phẩm sang London qua Salomon và Birchall, xin chỗ ở cho nghệ sĩ cello Kraft, tin em trai Carl mất.', chapters: [
+        { slug: 'thu-beethoven-1815', focus: 'Thư 140 – 162.' },
+      ], exercises: [] },
     ],
   },
   {
