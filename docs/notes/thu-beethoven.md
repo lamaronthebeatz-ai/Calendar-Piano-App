@@ -19,4 +19,6 @@ Lamar yêu cầu (30/11): lấy cuốn thư Beethoven trên Internet Archive, **
 
 ## Tiến độ
 - Đợt 1 (30/11): lời tựa Wallace + Nohl; thư 1 – 26 (`thu-beethoven-1783-1802`). Nohl OCR: thư 27 bắt đầu ~dòng 3290 của `nohl.txt` ("27. Anzeige").
-- Đợt 2 (30/11): thư 27 – 50 (`thu-beethoven-1802-1808`), Wallace = Nohl. Thư 51 ("Ihre Freunde, mein Lieber") ở dòng ~4505 của `nohl.txt`.
+- Đợt 2 (30/11): thư 27 – 50 (`thu-beethoven-1802-1808`), Wallace = Nohl. Thư 51 ("Ihre Freunde, mein Lieber") ở dòng 4167 của `nohl.txt`.
+- Đợt 3 (30/11): thư 51 – 93 (`thu-beethoven-1809-1812`). Từ đây Wallace chèn thư Köchel: **thư Wallace có "[K.]" ở chữ ký là thư Köchel** (65 thư: 89, 92, 95 – 97, 110 – 113, 117 – 119, 125 – 126, 132 – 139, 146, 152 – 157, 160, 180, 193, 194, 207, 249, 252, 258, 259, 265 – 275, 284 – 286, 294, 297, 300, 301, 304, 311, 336, 345, 351 – 353, 356, 357). Ánh xạ: Wallace 1 – 88 = Nohl 1 – 88; 89 = K1; 90 = N89; 91 = N90; 92 = K2; 93 = N91. Köchel: thư ở `koechel.txt` dòng ~600 – 3640 (OCR in hai lần một số trang), chú thích Köchel đánh số ở cuối sách (dòng ~3660 trở đi). Nohl thư 92 bắt đầu sau dòng ~5600 của `nohl.txt` ("Töplitz 15. August 1812" là cuối N91).
+- Wikipedia API bị giới hạn tần suất (rate limit) khi gọi dồn: chỉ tra khi thật cần, cách nhau vài giây.

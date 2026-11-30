@@ -1183,6 +1183,9 @@ Sách đang được dịch theo từng đợt, mỗi đợt một chặng đờ
       { title: 'Eroica, Fidelio và lời mời đi Westfalen (1802 – 1808)', intro: 'Thư 27 – 50: lời rao về bản chuyển soạn và in lậu, thư gửi Ries, Fidelio, đơn gửi các nhà hát triều đình, hợp đồng 4000 gulden.', chapters: [
         { slug: 'thu-beethoven-1802-1808', focus: 'Thư 27 – 50.' },
       ], exercises: [] },
+      { title: 'Chiến tranh, Bettina và Teplitz (1809 – 1812)', intro: 'Thư 51 – 93: Zmeskall và quán Thiên Nga, thư xin giấy khai sinh, ba bức thư gửi Bettina, nhạc từ thiện cho Graz, gặp Goethe ở Teplitz.', chapters: [
+        { slug: 'thu-beethoven-1809-1812', focus: 'Thư 51 – 93.' },
+      ], exercises: [] },
     ],
   },
   {
