@@ -96,10 +96,12 @@ test('dạng bài chuyển động chiều ngang: tick chọn dạng, giải bà
   // a slow engine may only time out first; searching on must reach a verdict
   if (await page.locator('.cp-fail[data-status="unknown"]').count()) await page.getByRole('button', { name: /Tìm tiếp/ }).click()
   await expect(page.locator('.cp-sols button').first()).toBeVisible({ timeout: 80_000 })
-  // the book's layout: original and shifted copy as one score, I – I′ – II bar under bar
+  // the book's layout: original and shifted copy as one score, bar under bar; the copy is the given voice (đề bè II → II′)
   await expect(page.locator('.cp-ver-head span').filter({ hasText: 'BT · Ih −1' }).first()).toBeVisible()
   await expect(page.getByRole('img', { name: 'Bản nhạc 3 khuông' }).first()).toBeVisible()
-  await expect(page.locator('.cp-ver-head b').first()).toHaveText(/^I · (I′ · II|II · II′)$/)
+  const head = page.locator('.cp-ver-head b').first()
+  await expect(head).toHaveText(/(^| · )II′( · |$)/)
+  await expect(head).not.toHaveText(/(^| · )I′( · |$)/)
   // the three lines together, then stop
   const all = page.getByRole('button', { name: '▶ Cả ba bè' }).first()
   await all.click()

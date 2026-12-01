@@ -766,23 +766,36 @@ function Versions({ list, id, problem, stars, width, playing, now, onPlay, bad }
 }
 
 /**
- * Chuyển động chiều ngang (tr. 30–35): the book sets the original and the shifted copy as one score, I – I′ – II (or
- * I – II – II′), bar under bar, so the two combinations are compared in place. The original's numbers go under II, the
- * version's under the copied voice.
+ * Chuyển động chiều ngang (tr. 30–35): the book sets the original and the shifted copy as one score, bar under bar, so the
+ * two combinations are compared in place. The copied voice is always the given one (Lamar 1/12): đề bè I → I · I′ · II,
+ * đề bè II → I · II · II′; the free voice is shared by both combinations. The original's numbers go under II, the
+ * version's under the copy. When the copy enters earlier than the original, the whole score
+ * starts that much later (`pad`).
  */
 function IhScore({ nt, bt, id, problem, stars, width, playing, now, onPlay, bad }: Omit<ListProps, 'list'> & { nt: Version; bt: Version }) {
-  const movedI = (bt.ih ?? 0) > 0
-  const copy = movedI ? bt.I : bt.II
+  const givenI = problem.givenIs === 'I'
+  const ih = bt.ih ?? 0
+  // delays inside the version (see makeVersion): the copy's and the shared free voice's
+  const dI = Math.max(0, ih)
+  const dII = Math.max(0, -ih)
+  const copyDelay = givenI ? dI : dII
+  const sharedDelay = givenI ? dII : dI
+  const pad = Math.max(0, sharedDelay - copyDelay)
+  const btOff = pad - sharedDelay
+  const move = (segs: Seg[], d: number) => (d ? segs.map((x) => ({ ...x, start: x.start + d })) : segs)
+  const moveMarks = (ms: Mark[], d: number) => (d ? ms.map((m) => ({ ...m, t: m.t + d })) : ms)
+  const copy = move(givenI ? bt.I : bt.II, btOff)
   const mean = (segs: Seg[]) => segs.reduce((a, x) => a + x.p.step, 0) / Math.max(1, segs.length)
-  const mark = (v: Version) => numbersOf(v, problem.meter).map((m) => (bad?.(v).some((b) => b.t === m.t) ? { ...m, bad: true } : m))
+  const mark = (v: Version, d: number) => moveMarks(numbersOf(v, problem.meter).map((m) => (bad?.(v).some((b) => b.t === m.t) ? { ...m, bad: true } : m)), d)
   const lines = [
-    { label: 'I', segs: nt.I },
-    { label: 'II', segs: nt.II, below: mark(nt) },
-    { label: movedI ? 'I′' : 'II′', segs: copy, below: mark(bt) },
+    { label: 'I', segs: move(nt.I, pad) },
+    { label: 'II', segs: move(nt.II, pad), below: mark(nt, pad) },
+    { label: givenI ? 'I′' : 'II′', segs: copy, below: mark(bt, btOff) },
   ].sort((a, b) => mean(b.segs) - mean(a.segs))
   const total = Math.max(totalOf(problem), ...lines.flatMap((l) => l.segs.map((x) => x.start + x.dur)))
   const ids = [`${id}0`, `${id}1`, `${id}all`]
-  const at = ids.includes(playing ?? '') ? now : -1
+  // the two single combinations play in their own time; the score is offset from it
+  const at = playing === ids[0] ? now + pad : playing === ids[1] ? now + btOff : playing === ids[2] ? now : -1
   return (
     <div className="cp-ver">
       <div className="cp-ver-head">
@@ -793,7 +806,7 @@ function IhScore({ nt, bt, id, problem, stars, width, playing, now, onPlay, bad 
         <button onClick={() => onPlay(ids[2], lines.map((l) => l.segs))}>{playing === ids[2] ? '■ Dừng' : '▶ Cả ba bè'}</button>
       </div>
       <ScoreSvg
-        staves={lines.map((l, k) => ({ label: l.label, voices: [{ segs: l.segs, up: true }], below: l.below, above: k === 0 ? stars : [] }))}
+        staves={lines.map((l, k) => ({ label: l.label, voices: [{ segs: l.segs, up: true }], below: l.below, above: k === 0 ? moveMarks(stars, pad) : [] }))}
         meter={problem.meter}
         keySig={keySig(nt.keyI)}
         total={total}
