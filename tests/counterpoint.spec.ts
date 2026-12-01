@@ -4,7 +4,8 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     sessionStorage.setItem('app:unlocked', '1')
     localStorage.setItem('onboarding-done', '1')
-    localStorage.removeItem('counterpoint:v1')
+    // a test that edits the saved exercise and reloads sets this to keep it
+    if (!sessionStorage.getItem('cp-keep')) localStorage.removeItem('counterpoint:v1')
   })
 })
 
@@ -90,6 +91,15 @@ test('dạng bài chuyển động chiều ngang: tick chọn dạng, giải bà
   await page.goto('/#/counterpoint')
   await page.getByRole('radio', { name: 'Chuyển động chiều ngang (Ih)' }).check()
   await expect(page.locator('select').filter({ hasText: '−1 ô' })).toBeVisible()
+  // with its ✱ the sample has no lawful Ih −1 answer since 1/12 (two voices may not strike a dissonance in the same
+  // direction); the same đề without ✱ has one
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('counterpoint:v1')!)
+    localStorage.setItem('counterpoint:v1', JSON.stringify({ ...s, stars: [] }))
+    sessionStorage.setItem('cp-keep', '1')
+  })
+  await page.reload()
+  await expect(page.getByRole('radio', { name: 'Chuyển động chiều ngang (Ih)' })).toBeChecked()
   await page.locator('.cp-go').first().click()
   const done = page.locator('.cp-sols button, .cp-fail')
   await expect(done.first()).toBeVisible({ timeout: 40_000 })

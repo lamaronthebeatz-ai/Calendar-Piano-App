@@ -39,7 +39,7 @@ const CHECKERS: CheckerInfo[] = [
   { id: 'search-rules', independent: false, description: 'Bộ kiểm của chính bộ giải (rules.ts / mcheck): chỉ làm nhân chứng và chấm luật mềm' },
 ]
 /** Rules compared as one family: checkers may name the members differently. */
-const family = (r: string) => (r === 'dis-strong' || r === 'dis-weak' || r === 'suspension' ? 'dissonance' : r === 'leap3-response' ? 'leap-response' : r === 'gap' ? 'no-gap' : r)
+const family = (r: string) => (r === 'dis-strong' || r === 'dis-weak' || r === 'dis-both' || r === 'suspension' ? 'dissonance' : r === 'leap3-response' ? 'leap-response' : r === 'gap' ? 'no-gap' : r)
 
 /** One fault from any checker, in quarters (the module's unit) and with the voices / pair it concerns. */
 type Raw = { checker: string; rule: string; t: number; version: string; voices: number[]; detail?: string }

@@ -13,7 +13,7 @@ Nguồn duy nhất: Phạm Tú Hương, *Phức điệu nghiêm khắc*, Nhạc 
 | Âm hưởng ba cung khi đi liền bậc | tr. 7 "không nên" | K | `tritone-line` |
 | Không nhắc một nốt nhiều lần | tr. 7 "không sử dụng" + Thí dụ 12 "Không nên" | B cho 3 lần liền (X: chữ và thí dụ lệch nhau), K cho 2 | `repeat3`, `repeat` |
 | Mô tiến, nhiều dấu lặng | tr. 7 "Tránh", "không nên" | K — chưa cài (bè đối vị không có dấu lặng) | — |
-| Không đảo phách, nghịch phách; nối nốt: trắng → tròn được, ngắn → dài không | tr. 8, Thí dụ 15 | B | `seg-place`, `tie` |
+| Không đảo phách, nghịch phách; nối nốt: trắng → tròn được, ngắn → dài không | tr. 8, Thí dụ 15 | B. **Sửa 1/12:** nhịp 4/2 nốt trắng chấm dôi không được vắt qua giữa ô (phách 3, mạnh hơn) — trước `rules.ts`/`verify.ts` cho qua, bộ luật UMRE bắt | `seg-place`, `tie` |
 | Đổi sang nốt ngắn hơn ở phách mạnh phải chuẩn bị bằng nốt lưu | tr. 8 "không được thay đổi đột ngột, nhất là ở phách mạnh" | B ở phách đầu ô; phách khác: X (chưa cài) | `rhythm-change` |
 | Tiết tấu hai bè giống nhau kéo dài | tr. 8–9 "Không nên" | K | `same-rhythm` |
 | Song song, cùng hướng | tr. 9 "nên hạn chế" | K | `hidden` |
@@ -28,11 +28,13 @@ Nguồn duy nhất: Phạm Tú Hương, *Phức điệu nghiêm khắc*, Nhạc 
 | Nốt lưu ở các quãng nghịch ngoài sơ đồ 2 (quãng 5 giảm, quãng 12 giảm…) | sơ đồ 2 không nhắc | X — đang cho phép | — |
 | Bè tự do không đánh nốt mới trước khi nốt lưu giải quyết | suy từ định nghĩa (nghịch phải giải quyết bằng chính nốt nghịch đi xuống, không hai quãng nghịch liền) | B | `suspension()` |
 | Bè tự do nhảy đúng lúc giải quyết, miễn thuận | tr. 12, Thí dụ 30 | được phép | — |
-| Nốt nghịch nhảy sang nốt thuận rồi mới xuống liền bậc | tr. 13, Thí dụ 31 (nốt nhảy là nốt đen ở cả hai thí dụ) | được phép (nốt đen: theo thí dụ) | `suspension()` |
+| Nốt nghịch nhảy sang nốt thuận rồi mới xuống liền bậc | tr. 13, Thí dụ 31 (nốt nhảy là nốt đen ở cả hai thí dụ) | được phép (nốt đen: theo thí dụ); **bè tự do đứng yên** khi nốt nghịch nhảy ("thuận với nốt tự do") — sửa 1/12, trước `rules.ts`/`verify.ts` cho bè tự do đánh nốt mới đúng lúc ấy | `suspension()` |
 | Giải quyết lướt khi nốt giải quyết rơi vào quãng nghịch ở biến thể | bài chuyển động chiều dọc, nguyên tắc 3 | được phép | `suspension()` |
-| Phách nhẹ: nốt lướt, thêu (thường thêu dưới), sớm, thoát (= thêu dưới xuống quãng 3) | tr. 11–12 | B (phải là một trong các dạng) | `dis-weak`; thêu trên = `upper-neighbor` K |
+| Phách nhẹ: nốt lướt, thêu (thường thêu dưới), sớm, thoát (= thêu dưới xuống quãng 3) | tr. 11–12 ("về cơ bản như trong hoà âm") | B (phải là một trong các dạng) | `dis-weak`; thêu trên = `upper-neighbor` K |
+| Nốt thêu phải **trở về đúng nốt cũ** (cả dấu hoá) — **sửa 1/12**, trước chỉ so bậc | Thí dụ 26; Rimsky-Korsakov § 68, tr. 95 – 97 ("giữa hai lần lặp của cùng một âm") | B | `dis-weak` |
+| Nốt sớm: nốt sau **đúng cao độ** và **rơi vào phách** — **sửa 1/12**, trước không xét phách | tr. 11–12 "đến trước nốt thuận ở phách sau", Thí dụ 27 | B | `dis-weak` |
 | Nốt nghịch phách nhẹ: ở phách chỉ nốt lướt, dài hơn nốt đen chỉ nốt trắng lướt | chỉ thấy trong Thí dụ 25–28, không thành chữ | K (**trước là B**) | `weak-form` |
-| Cả hai bè cùng đánh nốt mới vào quãng nghịch ở phách nhẹ | không nhắc | K nếu một bè thành dạng hợp lệ (**trước là B**) | `dis-both` |
+| Cả hai bè cùng đánh nốt mới vào quãng nghịch ở phách nhẹ | Thí dụ 76 (ba bè, phách nhẹ): hai nốt lướt/thêu cùng lúc "miễn là hai nốt ấy thuận với nhau" — ở hai bè thì chính hai nốt ấy là quãng nghịch; Rimsky-Korsakov § 65, tr. 92 (nốt lướt kép đi quãng 3, 6) | **Lamar chốt 1/12:** được khi cả hai là nốt trang trí **đi ngược hướng**; **cùng hướng = B** (17/11 – 30/11 là K cho mọi trường hợp). Ngoại lệ thêm: giải quyết lướt ở biến thể | `dis-both` |
 | ✱ phải nghịch; ngoài ✱ không nghịch ở phách mạnh | quy ước đề của thầy (không phải luật sách) | B | `star`, `star-extra` |
 | Biến thể: mọi bản đều đúng luật đối vị đơn giản; chéo bè = vượt giới hạn Iv | bài chuyển động chiều dọc | B | `crossing` + mọi luật trên ở từng bản |
 
@@ -107,3 +109,9 @@ Nốt lưu ở quãng nghịch ngoài sơ đồ 2; "nhiều" quãng hoàn toàn/
 
 ## UMRE trên trang (23/11)
 `solver.worker.ts`: `solve` → `confirmForPage` (`src/umre/domains/counterpoint/page.ts`) — lời giải qua bộ kiểm độc lập UMRE, chỉ giữ cái được xác nhận bởi bộ kiểm mà `solveMany` không chạy (umre-native, umre-rules), xếp theo trọng số luật mềm; lời giải bị giữ lại → `disputed` + lý do (`.cp-fail` liệt kê). `generate` → `generateConfirmed` (đáp án máy sinh phải được xác nhận). "Chấm bài" gọi `gradeForPage` bằng `import()` động (không nặng thêm lúc mở trang), dòng `.cp-umre`. Lỗi đã gặp khi nối: ngoại lệ `quarter-prep` không bật ở bản biến thể trong `validation/counterpoint.ts`.
+
+## Nốt lướt, thêu, sớm, thoát — làm chặt theo sách (1/12, Lamar: "phải nhớ sử dụng chính xác")
+- Ba bộ kiểm sửa cùng lúc, luôn giữ đồng ý: `rules.ts` (`melodic`, nhánh hai bè cùng đánh trong `dissonanceOk`), `verify.ts` (`ornament`, nhánh `hitU && hitL`), UMRE `rules/counterpoint.ts` (`figure`, luật `dis-both`; trường mới `uBack/lBack`, `uNextOnBeat/lNextOnBeat` ở `queries.ts`).
+- **Hai bè cùng đánh nốt mới vào quãng nghịch**: Lamar chốt — được khi **cả hai là nốt trang trí và đi ngược hướng**, cấm khi cùng hướng. Hệ quả: bài mẫu (có ✱) dạng Ih −1 nay **vô nghiệm, đã chứng minh** — mọi lời giải cũ đều có chỗ hai bè cùng hướng vào nghịch (t = 14 nguyên thể, t = 22 biến thể); bỏ ✱ thì giải được (< 0,1 s). E2E chiều ngang dùng đề mẫu bỏ ✱ (`sessionStorage cp-keep` để giữ bài khi tải lại).
+- Sách bốn tác giả (Dubovsky – Evseev – Sposobin – Sokolov) **chưa có trong thư viện**, không tìm được nguyên văn; đối chiếu hoà âm dùng Rimsky-Korsakov (sách gốc mà sách bốn tác giả kế thừa). Có bản sách bốn tác giả thì đối chiếu thêm chương nốt ngoài hợp âm.
+- Canon ba bè (Phần IV) chậm hơn vì bớt đường đi: test `forms.test.ts` nới thời gian 10 → 40 s cho ca vô nghiệm.

@@ -28,6 +28,7 @@ Luật mềm (16) không có ca vi phạm: chúng chỉ dùng để xếp hạng
 | `dis-strong` | Nghịch phách mạnh | quãng 4 đúng ở phách mạnh, không chuẩn bị | umre-rules, verify | 2 |
 | `suspension` | Nốt lưu | nốt lưu C5/B3 giải quyết đi lên | umre-rules, verify | 2 |
 | `dis-weak` | Nghịch phách nhẹ | quãng 7 ở phách nhẹ, đến bằng bước nhảy | umre-rules, verify | 2 |
+| `dis-both` | Nghịch hai bè cùng đi | phách nhẹ: bè trên nốt lướt F4, bè dưới nốt thêu B3 cùng đi xuống vào quãng 5 giảm (cùng hướng) | umre-rules, verify | 2 |
 | `star` | Chỗ ✱ | chỗ ✱ (ô 2) là quãng thuận | umre-rules, verify | 2 |
 | `star-extra` | Nghịch ngoài ✱ | nốt lưu C5/B3 ở ô 2, đề chỉ cho nghịch ở ✱ ô 3 | umre-rules, verify | 2 |
 | `hidden-hard` | Quãng ẩn ở cặp ngoài | cặp ngoài cùng chiều vào quãng 8, bè trên nhảy | umre-rules, verify | 2 |

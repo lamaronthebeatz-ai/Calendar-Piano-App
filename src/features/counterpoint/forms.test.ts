@@ -36,7 +36,8 @@ describe('phần IV: hình thức', () => {
     }, 60_000)
   }
   it('đoạn 2 phạm luật ngay trong đoạn A (phóng to trường độ ở quãng 8 dưới): báo vô nghiệm kèm lý do, không bịa câu nối', () => {
-    const r = formSolve({ ...base, form: 'hai-doan-mo-phong', transform: 'aug', given: line('C5:2 D5:2 | E5:2 C5:2'), at: 0 } as FormSpec, 10_000)
+    const r = formSolve({ ...base, form: 'hai-doan-mo-phong', transform: 'aug', given: line('C5:2 D5:2 | E5:2 C5:2'), at: 0 } as FormSpec, 40_000)
+    // the canon of đoạn 1 needs more than a tenth of 10 s since two figures may no longer strike a dissonance together (1/12)
     expect(r.status).toBe('unsat')
     expect(r.why).toMatch(/^Đoạn 2/)
   })

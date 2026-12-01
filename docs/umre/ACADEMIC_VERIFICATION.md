@@ -13,7 +13,7 @@ Nhãn kết luận từng luật: **đối chiếu tài liệu (trong phạm vi)
 
 ## Bảng từng luật (sinh bởi `src/umre/rulebook/verification.test.ts`, sửa tay là test hỏng)
 <!-- verification -->
-Tổng: 51 luật — đối chiếu tài liệu (trong phạm vi) 20, đối chiếu một phần 12, có nguồn nhưng thiếu ca kiểm 11, quy ước chưa có văn bản 2, cách hiểu của người biên soạn 6.
+Tổng: 51 luật — đối chiếu tài liệu (trong phạm vi) 20, đối chiếu một phần 13, có nguồn nhưng thiếu ca kiểm 11, quy ước chưa có văn bản 2, cách hiểu của người biên soạn 5.
 
 | Sổ luật | Luật | Mức | Nguồn | Trang | Đối chiếu nguồn | Bộ kiểm độc lập bắt ca vi phạm | Thí dụ in | Kết luận |
 |---|---|---|---|---|---|---|---|---|
@@ -39,10 +39,10 @@ Tổng: 51 luật — đối chiếu tài liệu (trong phạm vi) 20, đối ch
 | Phức điệu | `unison` | khuyến nghị | Phức điệu nghiêm khắc | tr. 9 | verified (trợ lý) | — | — | **có nguồn, thiếu ca kiểm độc lập** |
 | Phức điệu | `dis-strong` | bắt buộc | Phức điệu nghiêm khắc | tr. 10 | verified (trợ lý) | verify, umre-rules | 7 | **đối chiếu tài liệu (trong phạm vi)** |
 | Phức điệu | `suspension` | bắt buộc | Phức điệu nghiêm khắc | tr. 10, tr. 11 | verified (trợ lý) | verify, umre-rules | 7 | **đối chiếu một phần** |
-| Phức điệu | `dis-weak` | bắt buộc | Phức điệu nghiêm khắc | tr. 11–12 | verified (trợ lý) | verify, umre-rules | — | **đối chiếu một phần** |
+| Phức điệu | `dis-weak` | bắt buộc | Phức điệu nghiêm khắc; Практический учебник гармонии | tr. 11–12, Thí dụ 26, Thí dụ 27, § 68, tr. 95 – 97 | verified (trợ lý) | verify, umre-rules | — | **đối chiếu một phần** |
 | Phức điệu | `upper-neighbor` | khuyến nghị | Phức điệu nghiêm khắc | tr. 11–12 | verified (trợ lý) | — | — | **có nguồn, thiếu ca kiểm độc lập** |
 | Phức điệu | `weak-form` | khuyến nghị | Phức điệu nghiêm khắc | Thí dụ 25–28 | partially-verified (trợ lý) | — | — | **đối chiếu một phần** |
-| Phức điệu | `dis-both` | khuyến nghị | Cách hiểu của người biên soạn | — | unverified | — | — | **cách hiểu của người biên soạn** |
+| Phức điệu | `dis-both` | bắt buộc | Phức điệu nghiêm khắc; Практический учебник гармонии | Thí dụ 76 (ba bè, phách nhẹ), § 65, tr. 92 | verified (trợ lý) | verify, umre-rules | — | **đối chiếu một phần** |
 | Phức điệu | `star` | bắt buộc | Quy ước ra đề của người dạy (✱, nốt đen chuẩn bị) | — | unverified | verify, umre-rules | — | **quy ước người dạy, chưa có văn bản** |
 | Phức điệu | `star-extra` | bắt buộc | Quy ước ra đề của người dạy (✱, nốt đen chuẩn bị) | — | unverified | verify, umre-rules | — | **quy ước người dạy, chưa có văn bản** |
 | Phức điệu | `crossing` | bắt buộc | Phức điệu nghiêm khắc | — | partially-verified (trợ lý) | verify, umre-native, umre-rules | — | **đối chiếu một phần** |

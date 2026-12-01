@@ -47,9 +47,9 @@ export type RuleId =
 
 export const RULES: Record<RuleId, { text: string; ref: string }> = {
   crossing: { text: 'Hai bè chéo nhau (ở biến thể: khoảng cách ở nguyên thể vượt giới hạn của Iv)', ref: 'doi-vi-chuyen-dong-chieu-doc' },
-  'dis-both': { text: 'Quãng nghịch ở phách nhẹ mà cả hai bè cùng đánh nốt mới (giáo trình không nói tới; thí dụ chỉ có một bè đi)', ref: 'doi-vi-don-gian-hai-be' },
+  'dis-both': { text: 'Hai bè cùng đánh nốt mới vào quãng nghịch — chỉ được khi cả hai là nốt trang trí và đi ngược hướng', ref: 'doi-vi-don-gian-hai-be' },
   'dis-strong': { text: 'Quãng nghịch ở phách mạnh phải là nốt lưu: chuẩn bị bằng quãng thuận, giải quyết xuống liền bậc', ref: 'doi-vi-don-gian-hai-be' },
-  'dis-weak': { text: 'Quãng nghịch ở phách nhẹ chỉ được là nốt lướt, nốt thêu, nốt sớm hay nốt thoát, trước và sau là quãng thuận', ref: 'doi-vi-don-gian-hai-be' },
+  'dis-weak': { text: 'Quãng nghịch ở phách nhẹ chỉ được là nốt lướt, nốt thêu (trở về đúng nốt cũ), nốt sớm (ngay trước chính nốt ấy ở phách sau) hay nốt thoát, trước và sau là quãng thuận', ref: 'doi-vi-don-gian-hai-be' },
   suspension: { text: 'Nốt lưu sai luật', ref: 'doi-vi-don-gian-hai-be' },
   star: { text: 'Chỗ ✱ phải là quãng nghịch', ref: 'doi-vi-don-gian-hai-be' },
   'star-extra': { text: 'Quãng nghịch ở phách mạnh nằm ngoài các chỗ ✱', ref: 'doi-vi-don-gian-hai-be' },
@@ -82,7 +82,7 @@ export const RULES: Record<RuleId, { text: string; ref: string }> = {
 }
 /** Soft rules and their cost; every other rule is hard. */
 const SOFT: Partial<Record<RuleId, number>> = {
-  first: 2, final: 4, 'dis-both': 3, 'weak-form': 3, 'chromatic-near': 4, 'two-leaps': 6, hidden: 3, perfects: 2, unison: 6, 'strong-perfect': 2, 'upper-neighbor': 2, 'tritone-line': 8, repeat: 3, range: 4, 'cadence-step': 5, 'same-rhythm': 1,
+  first: 2, final: 4, 'weak-form': 3, 'chromatic-near': 4, 'two-leaps': 6, hidden: 3, perfects: 2, unison: 6, 'strong-perfect': 2, 'upper-neighbor': 2, 'tritone-line': 8, repeat: 3, range: 4, 'cadence-step': 5, 'same-rhythm': 1,
 }
 export const isSoft = (r: RuleId) => r in SOFT
 /** penalty of one soft fault (ranking of valid answers) */
@@ -111,7 +111,8 @@ export function placeOk(m: Meter, offset: number, dur: number): boolean {
   if (offset + dur > B) return false
   if (dur === 1) return true
   if (dur === 2) return offset % 2 === 0
-  if (dur === 3) return offset % 2 === 0 // a dotted half on a beat (the đề itself uses one on beat 2)
+  // a dotted half on a beat (the 3/2 đề uses one on beat 2); in 4/2 not across the half-bar, a stronger beat (nghịch phách)
+  if (dur === 3) return offset % 2 === 0 && (B !== 8 || offset + 3 <= 4 || offset >= 4)
   if (dur === 4) return offset % 2 === 0 && (B !== 8 || offset % 4 === 0)
   if (dur === 6) return offset === 0
   if (dur === 8) return offset === 0
@@ -223,11 +224,23 @@ export function check(p: Problem, cp: Seg[], horizon: number, stopAtHard = false
         const mu = melodic(o, i, o.up, true)
         const ml = melodic(o, i, o.lo, false)
         if (mu === 'later' || ml === 'later') return null
-        if (mu === 'ok' || ml === 'ok' || mu === 'upper' || ml === 'upper') {
-          add('dis-both', o.t, v.label)
+        const lawful = mu === 'ok' || ml === 'ok' || mu === 'upper' || ml === 'upper'
+        if (!lawful) return { rule: 'dis-weak', detail: `${mu}; ${ml}` }
+        // two figures striking a dissonance together (Lamar 1/12): lawful when both are figures moving in contrary motion
+        // (Rimsky-Korsakov § 65: double passing notes in thirds / sixths or in contrary motion), not in the same direction
+        // (Thí dụ 76: two figures together "miễn là hai nốt ấy thuận với nhau"). Also lawful: a version's passing
+        // resolution, where the dissonance before is the suspension resolving through this note.
+        if (i > 0 && !cons(ons[i - 1].iv) && !isNT) return null
+        const fig = (m: string) => m === 'ok' || m === 'upper'
+        const pu = up[up.indexOf(o.up) - 1]
+        const pl = lo[lo.indexOf(o.lo) - 1]
+        const du = pu ? Math.sign(o.up.p.step - pu.p.step) : 0
+        const dl = pl ? Math.sign(o.lo.p.step - pl.p.step) : 0
+        if (fig(mu) && fig(ml) && du !== 0 && du === -dl) {
+          if (mu === 'upper' || ml === 'upper') add('upper-neighbor', o.t, v.label)
           return null
         }
-        return { rule: 'dis-weak', detail: `${mu}; ${ml}` }
+        return { rule: 'dis-both', detail: 'hai bè cùng hướng vào quãng nghịch (chỉ được khi cả hai là nốt trang trí đi ngược hướng)' }
       }
       const heldIsUp = !o.atkUp
       const held = heldIsUp ? o.up : o.lo
@@ -294,6 +307,8 @@ export function check(p: Problem, cp: Seg[], horizon: number, stopAtHard = false
       // to the step below it (doi-vi-don-gian-hai-be §3c, cách 2)
       // "nhảy sang một nốt khác" (tr. 13; Thí dụ 31: a third down, then up to the resolution) — a step is not a leap
       if (!cons(res.iv) || after.dur > 1 || Math.abs(after.p.step - h.p.step) < 2) return 'nốt lưu phải giải quyết xuống liền bậc'
+      // "tạo quãng thuận với nốt tự do" (tr. 13): the free voice holds its note while the dissonant note leaps
+      if (heldIsUp ? res.atkLo : res.atkUp) return 'giải quyết có trang trí: bè tự do phải đứng yên khi nốt nghịch nhảy'
       return thenAt(h.p.step - 1, 'nốt lưu phải giải quyết xuống liền bậc')
     }
 
@@ -325,6 +340,10 @@ export function check(p: Problem, cp: Seg[], horizon: number, stopAtHard = false
       }
       const kind = E === D ? 'pass' : E === -D ? (D === -1 ? 'lower' : 'upper') : D === -1 && E === -2 ? 'cambiata' : E === 0 && b.p.midi === x.p.midi ? 'anticipation' : null
       if (!kind) return 'không phải nốt lướt, thêu, sớm hay thoát'
+      // a neighbour lies between two soundings of the same note (Thí dụ 26; Rimsky-Korsakov § 68), accidental included
+      if ((kind === 'lower' || kind === 'upper') && b.p.midi !== a.p.midi) return 'nốt thêu phải trở về đúng nốt cũ'
+      // an anticipation sounds before "nốt thuận ở phách sau" (tr. 11–12, Thí dụ 27): the note it anticipates falls on a beat
+      if (kind === 'anticipation' && strength(p.meter, b.start) === 1) return 'nốt sớm phải đứng trước chính nốt ấy ở phách sau'
       form(kind === 'pass' ? 'pass' : 'other')
       return kind === 'upper' ? 'upper' : 'ok'
     }

@@ -33,6 +33,7 @@ export const RULE_CASES: RuleCase[] = [
   { rule: 'dis-strong', kind: 'two', given: 'C4:4 | D4:4 | C4:4', lines: ['F4:4 | F4:4 | E4:4'], why: 'quãng 4 đúng ở phách mạnh, không chuẩn bị' },
   { rule: 'suspension', kind: 'two', given: 'C4:4 | B3:4 | C4:4', lines: ['G4:2 C5:2~ | C5:2 D5:2 | C5:4'], why: 'nốt lưu C5/B3 giải quyết đi lên' },
   { rule: 'dis-weak', kind: 'two', given: 'C4:4 | D4:4 | C4:4', lines: ['G4:2 B4:2 | A4:4 | G4:4'], why: 'quãng 7 ở phách nhẹ, đến bằng bước nhảy' },
+  { rule: 'dis-both', kind: 'two', given: 'C4:2 B3:2 | C4:4', lines: ['G4:2 F4:2 | E4:4'], why: 'phách nhẹ: bè trên nốt lướt F4, bè dưới nốt thêu B3 cùng đi xuống vào quãng 5 giảm (cùng hướng)' },
   { rule: 'star', kind: 'two', given: 'C4:4 | D4:4 | C4:4', lines: ['E4:4 | F4:4 | E4:4'], stars: [4], why: 'chỗ ✱ (ô 2) là quãng thuận' },
   { rule: 'star-extra', kind: 'two', given: 'C4:4 | B3:4 | C4:4', lines: ['G4:2 C5:2~ | C5:2 B4:2 | C5:4'], starsOnly: true, stars: [8], why: 'nốt lưu C5/B3 ở ô 2, đề chỉ cho nghịch ở ✱ ô 3' },
   { rule: 'hidden-hard', kind: 'multi', given: '', lines: ['E5:4 | G5:4', 'C5:4 | B4:4', 'C3:4 | G3:4'], why: 'cặp ngoài cùng chiều vào quãng 8, bè trên nhảy' },

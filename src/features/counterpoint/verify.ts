@@ -65,8 +65,10 @@ export function verify(p: Problem, cp: Seg[]): Fault[] {
     clock = s.start + s.dur
     const off = s.start % bar
     const fits = off + s.dur <= bar
+    // 4/2: a half or longer must not run over the half-bar (a stronger beat) — nghịch phách
+    const half = bar !== 8 || off + s.dur <= 4 || off >= 4
     const placed =
-      s.dur === 1 || (s.dur === 2 || s.dur === 3 ? off % 2 === 0 : s.dur === 4 ? off % 2 === 0 && (bar !== 8 || off % 4 === 0) : (s.dur === 6 || s.dur === 8) && off === 0)
+      s.dur === 1 || ((s.dur === 2 || s.dur === 3) && off % 2 === 0 && half) || (s.dur === 4 && off % 2 === 0 && (bar !== 8 || off % 4 === 0)) || ((s.dur === 6 || s.dur === 8) && off === 0)
     if (!fits || !placed) fault('seg-place', s.start)
     if (s.tied) {
       const a = cp[i - 1]
@@ -149,7 +151,9 @@ export function verify(p: Problem, cp: Seg[]): Fault[] {
       }
       // a passing resolution only in a version; an ornamented one leaps (Thí dụ 31), it does not step
       if (a1.p.step === h.p.step - 1) return r.j.consonant || (!nt && a1.end - a1.start <= 2 && twoStep(a1.p.step - 1))
-      return r.j.consonant && a1.end - a1.start === 1 && Math.abs(a1.p.step - h.p.step) >= 2 && twoStep(h.p.step - 1)
+      // the leap note is consonant "với nốt tự do" (tr. 13): the free voice does not strike as the dissonant note leaps
+      const freeStrikes = heldUp ? r.hitL : r.hitU
+      return r.j.consonant && !freeStrikes && a1.end - a1.start === 1 && Math.abs(a1.p.step - h.p.step) >= 2 && twoStep(h.p.step - 1)
     }
     /** The moving voice's note at onset k is a passing, neighbour, cambiata or anticipation note. */
     const ornament = (k: number, up: boolean): boolean => {
@@ -166,8 +170,8 @@ export function verify(p: Problem, cp: Seg[]): Fault[] {
       const D = x.p.step - a.p.step
       const E = b.p.step - x.p.step
       if (Math.abs(D) !== 1) return false
-      // an anticipation repeats the very note (pitch, not only letter)
-      return E === D || E === -D || (D === -1 && E === -2) || (E === 0 && b.p.midi === x.p.midi)
+      // a neighbour comes back to the very note; an anticipation repeats the very note, which falls on a beat
+      return E === D || (E === -D && b.p.midi === a.p.midi) || (D === -1 && E === -2) || (E === 0 && b.p.midi === x.p.midi && level(b.start) > 1)
     }
 
     for (let k = 0; k < ons.length; k++) {
@@ -177,9 +181,21 @@ export function verify(p: Problem, cp: Seg[]): Fault[] {
       if (!o.j.consonant) {
         if (nt && p.starsOnly && level(o.t) === 3 && !p.stars.includes(o.t)) fault('star-extra', o.t, sp.label)
         let ok: boolean
-        if (o.hitU && o.hitL) ok = level(o.t) < 3 && (ornament(k, true) || ornament(k, false))
-        else ok = suspended(k, !o.hitU) || (level(o.t) < 3 && ornament(k, o.hitU))
-        if (!ok) fault('dissonance', o.t, sp.label)
+        let rule = 'dissonance'
+        if (o.hitU && o.hitL) {
+          // both voices new: lawful only as two figures in contrary motion, or a version's passing resolution, where the
+          // vertical before is the suspension it resolves
+          const figure = level(o.t) < 3 && (ornament(k, true) || ornament(k, false))
+          // Lamar 1/12: two figures in contrary motion are lawful; the same direction is not
+          const pu = prevCell(U, o.u)
+          const pl = prevCell(L, o.l)
+          const du = pu ? Math.sign(o.u.p.step - pu.p.step) : 0
+          const dl = pl ? Math.sign(o.l.p.step - pl.p.step) : 0
+          const contrary = level(o.t) < 3 && ornament(k, true) && ornament(k, false) && du !== 0 && du === -dl
+          ok = contrary || (figure && !nt && k > 0 && !ons[k - 1].j.consonant)
+          if (figure) rule = 'dis-both'
+        } else ok = suspended(k, !o.hitU) || (level(o.t) < 3 && ornament(k, o.hitU))
+        if (!ok) fault(rule, o.t, sp.label)
       }
       if (k > 0) {
         const a = ons[k - 1]

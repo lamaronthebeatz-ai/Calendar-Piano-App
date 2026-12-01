@@ -20,7 +20,8 @@ export type Nct = { note: ANote; kind: NctKind; chord: number }
 /**
  * Each foreign note of a chord, named by how its line reaches and leaves it: by step both ways in one direction
  * (passing), there and back (neighbour), held from a chord tone and falling a step (suspension), leapt to and left by
- * step (appoggiatura), stepped to and left by leap (escape), sounding early the tone of the next chord (anticipation),
+ * step (appoggiatura), stepped to and left by leap (escape), sounding early the tone the next chord brings in on its
+ * first note (anticipation),
  * held in the bass under changing chords (pedal).
  */
 export function nctsOf(notes: ANote[], chords: Chord[]): Nct[] {
@@ -55,7 +56,8 @@ export function nctsOf(notes: ANote[], chords: Chord[]): Nct[] {
       else if (step(prev) && step(next) && prev!.midi === next!.midi) kind = 'neighbor'
       else if (leap(prev) && step(next)) kind = 'appoggiatura'
       else if (step(prev) && leap(next)) kind = 'escape'
-      else if (next && next.midi === n.midi && chords[ci + 1] && chordPcs(chords[ci + 1]).includes(pcOf(n))) kind = 'anticipation'
+      // the very note sounds again as the next chord arrives ("đến trước nốt … ở phách sau", Phạm Tú Hương tr. 11–12)
+      else if (next && next.midi === n.midi && chords[ci + 1] && next.start === chords[ci + 1].start && chordPcs(chords[ci + 1]).includes(pcOf(n))) kind = 'anticipation'
       if (pcs.has(pcOf(n))) continue
       out.push({ note: n, kind, chord: ci })
     }

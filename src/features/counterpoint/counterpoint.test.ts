@@ -154,6 +154,36 @@ describe('nốt nghịch ở phách nhẹ (tr. 11–12)', () => {
     expect(has(p, 'E4:1 B4:1 A4:2 | A4:4', 'dis-weak')).toBe(true)
     agree(p, 'E4:1 B4:1 A4:2 | A4:4')
   })
+  it('nốt thêu phải trở về đúng nốt cũ, kể cả dấu hoá (Thí dụ 26; Rimsky-Korsakov § 68)', () => {
+    expect(has(p, 'E4:1 D4:1 E4:2 | E4:4', 'dis-weak')).toBe(false)
+    expect(has(p, 'E4:1 D4:1 Eb4:2 | E4:4', 'dis-weak')).toBe(true)
+    agree(p, 'E4:1 D4:1 Eb4:2 | E4:4')
+  })
+  it('nốt sớm phải đứng ngay trước chính nốt ấy ở phách sau (Thí dụ 27)', () => {
+    // D4 against C5 is a seventh (C5 then leaps, so it is no suspension); the given moves to F5 so the repeated D4 is
+    // consonant — but between beats
+    const q = P('C5:3 F5:1 | E5:4')
+    expect(has(q, 'E4:2 D4:1 D4:1 | C4:4', 'dis-weak')).toBe(true)
+    agree(q, 'E4:2 D4:1 D4:1 | C4:4')
+    // the same figure onto the beat is lawful
+    expect(has(P('C5:2 F5:2 | E5:4'), 'E4:1 D4:1 D4:2 | C4:4', 'dis-weak')).toBe(false)
+  })
+  it('hai bè cùng đánh nốt mới vào quãng nghịch: cùng hướng thì sai, ngược hướng thì được (Lamar 1/12)', () => {
+    const q = P('G4:2 F4:2 | E4:4')
+    expect(has(q, 'C4:2 B3:2 | C4:4', 'dis-both')).toBe(true)
+    agree(q, 'C4:2 B3:2 | C4:4')
+    // ngược hướng thì được (Lamar 1/12): G4/D4 là quãng 4, bè trên thêu dưới, bè dưới thêu trên
+    const r = P('A4:2 G4:2 | A4:4')
+    expect(hard(r, 'C4:2 D4:2 | C4:4')).not.toContain('dis-both')
+    expect(hard(r, 'C4:2 D4:2 | C4:4')).not.toContain('dis-weak')
+    agree(r, 'C4:2 D4:2 | C4:4')
+  })
+  it('nhịp 4/2: nốt trắng chấm dôi không được vắt qua giữa ô (nghịch phách)', () => {
+    const q: Problem = { ...P('C5:8 | C5:8'), meter: { num: 4, den: 2 } }
+    expect(has(q, 'E4:2 G4:3 F4:1 E4:2 | E4:8', 'seg-place')).toBe(true)
+    agree(q, 'E4:2 G4:3 F4:1 E4:2 | E4:8')
+    expect(has(q, 'E4:4 G4:3 F4:1 | E4:8', 'seg-place')).toBe(false)
+  })
 })
 
 describe('biến thể (Iv)', () => {

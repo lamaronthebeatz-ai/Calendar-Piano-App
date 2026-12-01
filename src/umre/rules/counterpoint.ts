@@ -44,9 +44,11 @@ const figure = (s: 'u' | 'l'): Expr =>
     eq(C(`struck${s.toUpperCase()}`), c(true)),
     or(
       and(eq(abs(C(`${s}In`)), c(1)), eq(C(`${s}Out`), C(`${s}In`))), // passing
-      and(eq(abs(C(`${s}In`)), c(1)), eq({ op: 'add', args: [C(`${s}In`), C(`${s}Out`)] }, c(0))), // neighbour: back where it came from
+      // neighbour: back to the very note it left (Thí dụ 26; Rimsky-Korsakov § 68)
+      and(eq(abs(C(`${s}In`)), c(1)), eq({ op: 'add', args: [C(`${s}In`), C(`${s}Out`)] }, c(0)), eq(C(`${s}Back`), c(true))),
       // anticipation: the next note repeats it. Approached by step: the book names the nốt thoát as THE leap around a dissonance
-      and(eq(abs(C(`${s}In`)), c(1)), eq(C(`${s}Same`), c(true))),
+      // "đến trước nốt thuận ở phách sau" (Thí dụ 27): the repeated note falls on a beat
+      and(eq(abs(C(`${s}In`)), c(1)), eq(C(`${s}Same`), c(true)), eq(C(`${s}NextOnBeat`), c(true))),
       and(eq(C(`${s}In`), c(-1)), eq(C(`${s}Out`), c(-2))), // nốt thoát
     ),
   )
@@ -95,6 +97,15 @@ export const COUNTERPOINT_RULES: RuleDef[] = [
   },
   // "ở phách mạnh … chủ yếu là nốt lưu"; on a weak BEAT a held note may still be a suspension, between beats only a figure moves
   { id: 'dis-weak', query: 'pair.dissonances', when: lt(C('level'), c(3)), require: and(flanked, or(figure('u'), figure('l'), and(eq(C('level'), c(2)), suspension))) },
+  // both voices strike the dissonance: lawful as two figures in contrary motion, or a version's passing resolution
+  {
+    id: 'dis-both', query: 'pair.dissonances', when: and(lt(C('level'), c(3)), eq(C('struckU'), c(true)), eq(C('struckL'), c(true)), flanked, or(figure('u'), figure('l'))),
+    require: or(
+      // Lamar 1/12: two figures in contrary motion (Rimsky-Korsakov § 65); the same direction is not lawful
+      and(figure('u'), figure('l'), or(and(lt(C('uIn'), c(0)), lt(c(0), C('lIn'))), and(lt(c(0), C('uIn')), lt(C('lIn'), c(0))))),
+      and(eq(C('inVersion'), c(true)), eq(C('prevConsonant'), c(false)), eq(C('afterSuspension'), c(true))),
+    ),
+  },
   // ✱ — the exercise's own convention
   { id: 'star', query: 'pair.stars', require: eq(C('sounding'), c(true)) },
   { id: 'star', query: 'pair.verticals', when: eq(C('star'), c(true)), require: eq(C('cons'), c('dissonant')) },

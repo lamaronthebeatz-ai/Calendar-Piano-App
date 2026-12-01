@@ -12,15 +12,18 @@ import type { AmbiguousSpec, Definition, ExceptionSpec, PermittedSpec, Rulebook,
  */
 export const COUNTERPOINT_RULEBOOK_ID = 'counterpoint.strict.pham-tu-huong-1991'
 /** 2 (Wave C): names, logic, weights, permitted / ambiguous entries; quarter-prep applies in versions too. History: docs/umre/RULEBOOK_CHANGELOG.md */
-export const COUNTERPOINT_RULEBOOK_VERSION = '2'
+export const COUNTERPOINT_RULEBOOK_VERSION = '3'
 
 const BOOK = 'pham-tu-huong-1991'
 const CONVENTION = 'umre.exercise-convention'
 const INTERNAL = 'umre.internal-reading'
+/** harmony's figuration, which the book says the weak-beat dissonances follow "về cơ bản như trong hoà âm" (tr. 11) */
+const RIMSKY = 'rimsky-korsakov-1886'
 
 /** rule id → [locator, verification] in the book; null locator = not pinned to a page */
-type Cite = { src: typeof BOOK | typeof CONVENTION | typeof INTERNAL; loc?: string; v?: 'verified' | 'partially-verified' | 'unverified'; note?: string }
+type Cite = { src: typeof BOOK | typeof RIMSKY | typeof CONVENTION | typeof INTERNAL; loc?: string; v?: 'verified' | 'partially-verified' | 'unverified'; note?: string }
 const P = (loc: string, v: Cite['v'] = 'verified', note?: string): Cite => ({ src: BOOK, loc, v, note })
+const RK = (loc: string, note?: string): Cite => ({ src: RIMSKY, loc, v: 'verified', note })
 
 const RULE_CITES: Record<RuleId | 'no-gap', { cites: Cite[]; scope?: string; caveat?: string }> = {
   leap: { cites: [P('tr. 6')] },
@@ -45,10 +48,10 @@ const RULE_CITES: Record<RuleId | 'no-gap', { cites: Cite[]; scope?: string; cav
   unison: { cites: [P('tr. 9')] },
   'dis-strong': { cites: [P('tr. 10')] },
   suspension: { cites: [P('tr. 10'), P('tr. 11')], caveat: 'Nốt lưu ở các quãng nghịch ngoài sơ đồ 2 đang được cho phép (sơ đồ không nhắc tới) — cần xác minh. Giải quyết có trang trí: nốt nghịch NHẢY (không đi liền bậc) sang nốt thuận với nốt tự do — nốt nhảy là nốt đen như ở cả hai thí dụ 30–31 — rồi xuống liền bậc; bè tự do đứng yên cho tới lúc giải quyết.' },
-  'dis-weak': { cites: [P('tr. 11–12')], caveat: 'Nốt lưu ở phách nhẹ (phách 2 của nhịp 2/2) được chấp nhận vì giáo trình nói quãng nghịch phách mạnh "chủ yếu" là nốt lưu; giữa hai phách chỉ chấp nhận nốt lướt, thêu, sớm, thoát. Nốt sớm phải đúng cao độ của nốt sau và đến bằng liền bậc (sách chỉ nêu nốt thoát là dạng có bước nhảy). Cách hiểu của người biên soạn — cần xác minh.' },
+  'dis-weak': { cites: [P('tr. 11–12'), P('Thí dụ 26', 'verified', 'nốt thêu trở về đúng nốt cũ'), P('Thí dụ 27', 'verified', 'nốt sớm đứng trước chính nốt ấy ở phách sau'), RK('§ 68, tr. 95 – 97', 'nốt thêu: giữa hai lần vang của cùng một âm')], caveat: 'Nốt lưu ở phách nhẹ (phách 2 của nhịp 2/2) được chấp nhận vì giáo trình nói quãng nghịch phách mạnh "chủ yếu" là nốt lưu; giữa hai phách chỉ chấp nhận nốt lướt, thêu, sớm, thoát. Nốt sớm phải đúng cao độ của nốt sau và đến bằng liền bậc (sách chỉ nêu nốt thoát là dạng có bước nhảy). Cách hiểu của người biên soạn — cần xác minh.' },
   'upper-neighbor': { cites: [P('tr. 11–12')] },
   'weak-form': { cites: [P('Thí dụ 25–28', 'partially-verified', 'chỉ thấy trong thí dụ, không thành chữ')] },
-  'dis-both': { cites: [{ src: INTERNAL, note: 'giáo trình không nhắc; thí dụ chỉ có một bè đi' }] },
+  'dis-both': { cites: [P('Thí dụ 76 (ba bè, phách nhẹ)', 'verified', 'hai nốt lướt/thêu cùng lúc "miễn là hai nốt ấy thuận với nhau"'), RK('§ 65, tr. 92', 'nốt lướt kép đi quãng 3, 6 song song hoặc ngược hướng')], caveat: 'Hai bè cùng đánh nốt mới vào quãng nghịch: được khi cả hai là nốt trang trí đi ngược hướng (Lamar chốt 1/12, theo Rimsky-Korsakov), cấm khi cùng hướng; ngoại lệ thứ hai: giải quyết lướt ở biến thể.' },
   star: { cites: [{ src: CONVENTION }], scope: 'nguyên thể, đề có đánh dấu ✱' },
   'star-extra': { cites: [{ src: CONVENTION }], scope: 'nguyên thể, khi đề chỉ cho nghịch ở chỗ ✱' },
   crossing: { cites: [{ src: BOOK, v: 'partially-verified', note: 'bài chuyển động chiều dọc; chưa ghim số trang' }], scope: 'mọi bản (nguyên thể và biến thể)' },
@@ -75,6 +78,7 @@ const NO_GAP_TEXT = 'Bè đối vị đi liền, không có chỗ trống (dấu
 export function counterpointRulebook(): Rulebook {
   const ev = new EvidenceRegistry()
   ev.addSource(fromCurated(BOOK, 'secondary', 'verified', 'Giáo trình biên soạn theo hệ Taneyev; là nguồn duy nhất của sổ luật này. Trang = trang in (= trang PDF − 2).'))
+  ev.addSource(fromCurated(RIMSKY, 'primary', 'verified', 'Dẫn kèm cho các dạng nghịch phách nhẹ, vì giáo trình nói chúng dùng "về cơ bản như trong hoà âm". Trang theo bản in 2014.'))
   ev.addSource({ id: CONVENTION, type: 'unverified-claim', verification: 'unverified', origin: 'umre', authors: [], title: 'Quy ước ra đề của người dạy (✱, nốt đen chuẩn bị)', note: 'Do Lamar truyền đạt khi kiểm toán luật (17/11/2026); chưa có văn bản để đối chiếu. Không phải luật của sách.' })
   ev.addSource({ id: INTERNAL, type: 'internal-interpretation', verification: 'unverified', origin: 'umre', authors: [], title: 'Cách hiểu của người biên soạn', note: 'Điều bộ giải đang áp mà giáo trình không nói thẳng.' })
 
@@ -83,10 +87,10 @@ export function counterpointRulebook(): Rulebook {
       const id = `${owner}#${i + 1}`
       const citation: Citation = {
         id, sourceId: c.src, locator: c.loc ?? null, scope: owner,
-        verification: c.src === BOOK ? (c.v ?? 'verified') : 'unverified',
+        verification: c.src === BOOK || c.src === RIMSKY ? (c.v ?? 'verified') : 'unverified',
         ...(c.note ? { note: c.note } : {}),
         // the 17/11 audit table was made by the assistant reading the scan; no person has checked it yet
-        ...(c.src === BOOK ? { checkedBy: 'assistant' as const } : {}),
+        ...(c.src === BOOK || c.src === RIMSKY ? { checkedBy: 'assistant' as const } : {}),
       }
       ev.addCitation(citation)
       return id

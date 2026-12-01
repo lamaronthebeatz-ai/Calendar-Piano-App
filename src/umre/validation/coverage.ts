@@ -6,7 +6,7 @@ import { NATIVE_ORIGINAL_ONLY, NATIVE_RULES } from './native'
  * rulebook (each rule's `logic`), so the published coverage cannot drift from what actually runs.
  */
 /** Hard rules verify.ts judges (its fault names mapped below). `suspension` is judged inside the dissonance rules. */
-export const VERIFY_HARD = new Set(['crossing', 'dis-strong', 'dis-weak', 'star', 'star-extra', 'parallel', 'leap', 'leap-response', 'leap3-response', 'repeat3', 'seg-place', 'tie', 'rhythm-change', 'end', 'perfects3', 'hidden-hard', 'no-gap'])
+export const VERIFY_HARD = new Set(['crossing', 'dis-strong', 'dis-weak', 'dis-both', 'star', 'star-extra', 'parallel', 'leap', 'leap-response', 'leap3-response', 'repeat3', 'seg-place', 'tie', 'rhythm-change', 'end', 'perfects3', 'hidden-hard', 'no-gap'])
 const RULE_IDS = new Set(COUNTERPOINT_RULES.map((r) => r.id))
 /** The independent checkers, what each covers, and which of them look at the original only. */
 export const INDEPENDENT: { id: string; covers: (rule: string) => boolean; originalOnly: (rule: string) => boolean }[] = [

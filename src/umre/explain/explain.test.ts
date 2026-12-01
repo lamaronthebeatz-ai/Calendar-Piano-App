@@ -25,7 +25,7 @@ describe('GĐ6 — bằng chứng: sổ luật và nguồn', () => {
     expect([book.authors, book.title, book.year, book.publisher, book.place]).toEqual([c.authors, c.title, c.year, c.publisher, c.place])
     const anchor: Record<string, string> = { suspension: '`suspension()`', 'fourth-upper-pair': '`pair.fourthOk`', 'def.dissonance': 'Quãng nghịch: 2, 7' }
     const located = rb.evidence.allCitations().filter((x) => x.locator)
-    expect(located.length).toBe(37) // 27 rule citations + the upper-pair fourth + the dissonance definition + 3 permitted + 5 ambiguous
+    expect(located.length).toBe(42) // 32 rule citations (dis-weak 4, dis-both 2 since 1/12) + the upper-pair fourth + the dissonance definition + 3 permitted + 5 ambiguous
     for (const cit of located) {
       const a = anchor[cit.scope] ?? `\`${cit.scope}\``
       const rows = NOTES.filter((l) => l.includes(a))
@@ -48,7 +48,7 @@ describe('GĐ6 — bằng chứng: sổ luật và nguồn', () => {
   })
   it('quy ước của người dạy và cách hiểu nội bộ được dán nhãn đúng, không giả làm luật của sách', () => {
     for (const id of ['star', 'star-extra']) expect(rb.evidence.source(rb.evidence.citation(ruleOf(rb, id)!.citations[0]).sourceId).type).toBe('unverified-claim')
-    for (const id of ['end', 'no-gap', 'dis-both', 'range', 'cadence-step']) expect(rb.evidence.source(rb.evidence.citation(ruleOf(rb, id)!.citations[0]).sourceId).type).toBe('internal-interpretation')
+    for (const id of ['end', 'no-gap', 'range', 'cadence-step']) expect(rb.evidence.source(rb.evidence.citation(ruleOf(rb, id)!.citations[0]).sourceId).type).toBe('internal-interpretation')
   })
 })
 

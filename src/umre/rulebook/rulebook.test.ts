@@ -32,7 +32,7 @@ describe('GĐ8 — sổ luật phức điệu chuẩn hoá', () => {
     }
     for (const r of hardRules(rb)) expect(checkersOf(r.id).length, `${r.id}: không bộ kiểm độc lập nào`).toBeGreaterThan(0)
     const count = (s: string) => entries(rb).filter((e) => e.standing === s).length
-    expect([count('hard'), count('recommendation'), count('permitted'), count('exception'), count('ambiguous')]).toEqual([18, 16, 3, 2, 6])
+    expect([count('hard'), count('recommendation'), count('permitted'), count('exception'), count('ambiguous')]).toEqual([19, 15, 3, 2, 6])
     // ambiguity is applied as a labelled reading, never silently: every ambiguous entry names its current reading
     for (const a of rb.ambiguous!) expect(a.currentReading).toBeTruthy()
     expect(auditRulebook(harmonyRulebook())).toEqual([])

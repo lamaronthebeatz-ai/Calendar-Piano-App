@@ -83,3 +83,4 @@ Mỗi dòng: quyết định · khi nào · ghi chú. Lamar đổi ý thì sửa
 - Các truyền thống lý thuyết không trộn: mỗi truyền thống một sổ luật. Thuật ngữ gần nghĩa không gộp; dạng viết trỏ hai nơi → báo cho người biên soạn.
 - Kết quả UMRE không bao giờ tự thành tri thức: khoảng trống / đề xuất chỉ là danh sách việc có trạng thái.
 - (1/12) Phức điệu hai bè, chuyển động chiều ngang: bè chép trong tổng phổ luôn là bè đề — đề bè I thì có I′, đề bè II thì có II′.
+- (1/12) Phức điệu: hai bè cùng đánh nốt mới vào quãng nghịch ở phách nhẹ — được khi cả hai là nốt trang trí đi **ngược hướng** (Rimsky-Korsakov § 65), cấm khi cùng hướng. Nốt thêu về đúng nốt cũ, nốt sớm trước chính nốt ấy ở phách sau.

@@ -254,6 +254,9 @@ function dissonances(ctx: TextureContext, p: readonly [number, number], vs: Vert
       facts[`${side}In`] = pr ? d(pr, note) : null
       facts[`${side}Out`] = nx ? d(note, nx) : null
       facts[`${side}Same`] = !!nx && midi(nx.pitch) === midi(note.pitch)
+      // nốt thêu returns to the very note it left; nốt sớm anticipates a note that falls on a beat
+      facts[`${side}Back`] = !!pr && !!nx && midi(nx.pitch) === midi(pr.pitch)
+      facts[`${side}NextOnBeat`] = !!nx && level(ctx, nx.onset) > 1
       // this note is the step-down resolution of a note held into the previous (dissonant) vertical
       if (k > 0 && pr && q(pr.onset) < q(vs[k - 1].at) && d(pr, note) === -1) facts.afterSuspension = true
     }
