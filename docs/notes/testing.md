@@ -20,3 +20,4 @@
 - `tsconfig.app.json` thêm `noImplicitReturns`, `noImplicitOverride` (strict mặc định bật ở TS 6). `noUncheckedIndexedAccess` = 1.053 lỗi — chưa bật.
 - Test micro tách project `mic-*` (chỉ Chromium), CI chạy riêng `--workers=1` sau bộ chính — xem `workflow.md` § Bẫy.
 - (20/12) Test phức điệu chạy bộ giải trong trình duyệt: WebKit + nhiều worker chậm gấp chục lần Chromium, có thể chỉ "Chưa kết luận" sau 15 s. Dùng `solveToAnswers` (bấm "Tìm tiếp" tới khi có lời giải) và `clearStars` (bỏ ✱ bằng nút trên trang) trong `tests/counterpoint.spec.ts`; đừng sửa `localStorage` rồi tải lại.
+- (20/12) `page.route` **không chặn được** request mà service worker của PWA trả từ precache (file JS trong `assets/`). Test chặn tải file JS phải nằm trong `test.describe` có `test.use({ serviceWorkers: 'block' })` (như `smoke.spec.ts`, `journey-academic.spec.ts`, `journey-walk.spec.ts`), nếu không sẽ chập chờn trên CI.

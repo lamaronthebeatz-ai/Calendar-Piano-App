@@ -180,25 +180,29 @@ test('bảng khu vực: nơi trong khu vực và các khu vực, khoá theo tuy�
   await expect(scene(page)).toHaveAttribute('data-scene', 'sc:bt/phong-chep', { timeout: 15_000 })
 })
 
-test('lỗi tải tranh của cảnh: báo lỗi, thử lại được, về danh sách được', async ({ page }) => {
-  let block = true
-  await page.route(/\/assets\/pomposa-[^/]*\.js$/, (r) => (block ? r.abort() : r.continue()))
-  await page.goto(URL + '&w=1')
-  await expect(page.getByRole('alert')).toContainText('Không mở được khung cảnh', { timeout: 15_000 })
-  block = false
-  // retry: a fresh import (Chromium) or a reload. WebKit may keep the failed chunk even across the reload (seen on CI):
-  // then the error screen must still stand, with its way back to the list screen working
-  await page.getByRole('button', { name: 'Thử lại' }).click()
-  const alert = page.getByRole('alert')
-  await expect(scene(page).or(alert)).toBeVisible({ timeout: 20_000 })
-  if (await scene(page).isVisible()) {
-    await idle(page)
-    await expect(scene(page)).toHaveAttribute('data-scene', 'sc:bt/thu-vien')
-  } else {
-    await expect(alert.getByRole('button', { name: 'Thử lại' })).toBeVisible()
-    await alert.getByRole('button', { name: '← Danh sách' }).click()
-    await expect(page.getByRole('button', { name: 'Nói chuyện với Thầy quản thư' })).toBeVisible()
-  }
+test.describe('lỗi tải tranh của cảnh', () => {
+  // page.route does not see requests the PWA's service worker answers from its cache (the scene chunk is precached)
+  test.use({ serviceWorkers: 'block' })
+  test('lỗi tải tranh của cảnh: báo lỗi, thử lại được, về danh sách được', async ({ page }) => {
+    let block = true
+    await page.route(/\/assets\/pomposa-[^/]*\.js$/, (r) => (block ? r.abort() : r.continue()))
+    await page.goto(URL + '&w=1')
+    await expect(page.getByRole('alert')).toContainText('Không mở được khung cảnh', { timeout: 15_000 })
+    block = false
+    // retry: a fresh import (Chromium) or a reload. WebKit may keep the failed chunk even across the reload (seen on CI):
+    // then the error screen must still stand, with its way back to the list screen working
+    await page.getByRole('button', { name: 'Thử lại' }).click()
+    const alert = page.getByRole('alert')
+    await expect(scene(page).or(alert)).toBeVisible({ timeout: 20_000 })
+    if (await scene(page).isVisible()) {
+      await idle(page)
+      await expect(scene(page)).toHaveAttribute('data-scene', 'sc:bt/thu-vien')
+    } else {
+      await expect(alert.getByRole('button', { name: 'Thử lại' })).toBeVisible()
+      await alert.getByRole('button', { name: '← Danh sách' }).click()
+      await expect(page.getByRole('button', { name: 'Nói chuyện với Thầy quản thư' })).toBeVisible()
+    }
+  })
 })
 
 test('địa chỉ khung cảnh không có → màn danh sách của nơi đó', async ({ page }) => {

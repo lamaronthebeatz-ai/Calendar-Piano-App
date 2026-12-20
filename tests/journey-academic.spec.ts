@@ -92,18 +92,23 @@ test('bàn so bản chép: nghe, đọc bản nhạc (dữ liệu có cấu trú
   await expect(panel).toContainText('Đúng theo dữ liệu')
 })
 
-test('UMRE không chạy được: báo rõ, không tạo kết quả thay, thử lại được', async ({ page }) => {
-  test.slow()
-  await page.route(/umre\.worker[^/]*\.js/, (r) => r.abort())
-  await openWith(page, 'loc:bt/phong-chep', (s) => ({ ...s, inventory: [...(s.inventory as string[]), 'item:bt/manh-cu'] }))
-  await page.getByRole('button', { name: /Bàn so bản chép/ }).click()
-  const panel = page.getByRole('dialog', { name: /Bàn so bản chép/ })
-  await panel.getByRole('button', { name: /Phân tích giai điệu/ }).click()
-  await panel.getByRole('button', { name: 'Phân tích giai điệu (UMRE)' }).click()
-  await expect(panel.getByRole('alert')).toContainText('Không chạy được UMRE', { timeout: 30_000 })
-  await expect(panel.getByTestId('ac-findings')).toHaveCount(0)
-  await expect(panel.getByRole('button', { name: 'Thử lại phân tích' })).toBeVisible()
-  expect((await save(page)).flags).not.toContain('ac:ac:bt/phan-tich-giai-dieu:done')
+test.describe('UMRE không chạy được', () => {
+  // page.route does not see requests the PWA's service worker answers from its cache: block it, or the aborted worker
+  // still loads (flaky on CI once the service worker had installed)
+  test.use({ serviceWorkers: 'block' })
+  test('UMRE không chạy được: báo rõ, không tạo kết quả thay, thử lại được', async ({ page }) => {
+    test.slow()
+    await page.route(/umre\.worker[^/]*\.js/, (r) => r.abort())
+    await openWith(page, 'loc:bt/phong-chep', (s) => ({ ...s, inventory: [...(s.inventory as string[]), 'item:bt/manh-cu'] }))
+    await page.getByRole('button', { name: /Bàn so bản chép/ }).click()
+    const panel = page.getByRole('dialog', { name: /Bàn so bản chép/ })
+    await panel.getByRole('button', { name: /Phân tích giai điệu/ }).click()
+    await panel.getByRole('button', { name: 'Phân tích giai điệu (UMRE)' }).click()
+    await expect(panel.getByRole('alert')).toContainText('Không chạy được UMRE', { timeout: 30_000 })
+    await expect(panel.getByTestId('ac-findings')).toHaveCount(0)
+    await expect(panel.getByRole('button', { name: 'Thử lại phân tích' })).toBeVisible()
+    expect((await save(page)).flags).not.toContain('ac:ac:bt/phan-tich-giai-dieu:done')
+  })
 })
 
 test('tập ghi chép về Guido: xếp loại tư liệu theo chứng cứ có nguồn, giải thích và nguồn hiện sau khi trả lời', async ({ page }) => {
