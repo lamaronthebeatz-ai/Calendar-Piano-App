@@ -193,8 +193,9 @@ test.describe('lỗi tải tranh của cảnh', () => {
     // then the error screen must still stand, with its way back to the list screen working
     await page.getByRole('button', { name: 'Thử lại' }).click()
     const alert = page.getByRole('alert')
-    await expect(scene(page).or(alert)).toBeVisible({ timeout: 20_000 })
-    if (await scene(page).isVisible()) {
+    // the old error may stand a moment after the click: wait for the scene itself, and judge the error only if it never comes
+    const loaded = await scene(page).waitFor({ state: 'visible', timeout: 20_000 }).then(() => true, () => false)
+    if (loaded) {
       await idle(page)
       await expect(scene(page)).toHaveAttribute('data-scene', 'sc:bt/thu-vien')
     } else {
