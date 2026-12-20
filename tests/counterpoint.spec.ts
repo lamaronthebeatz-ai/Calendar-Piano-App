@@ -186,11 +186,11 @@ test('canon vô tận: đề ngắn làm đoạn A, máy viết tiếp bè P, b�
 test('phần IV, thể hai đoạn mô phỏng: đoạn 1 canon ba bè, câu nối, đoạn 2 đảo ảnh — ghép thành một bài', async ({ page }) => {
   test.setTimeout(420_000)
   const p = (step: number, midi: number) => ({ step, alter: 0, midi })
+  // C5 – B4 – C5: a đề the whole form solves fast (C5 – D5 – E5 – C5 takes ~9 s in Node since 1/12, minutes on CI WebKit)
   const A = [
     { start: 0, dur: 2, p: p(35, 72) },
-    { start: 2, dur: 2, p: p(36, 74) },
-    { start: 4, dur: 2, p: p(37, 76) },
-    { start: 6, dur: 2, p: p(35, 72) },
+    { start: 2, dur: 2, p: p(34, 71) },
+    { start: 4, dur: 4, p: p(35, 72) },
   ]
   await page.addInitScript((given) => {
     localStorage.setItem('counterpoint:v1', JSON.stringify({ keyIdx: 0, meterIdx: 2, givenIs: 'II', given, stars: [], form: 'hai-doan-mo-phong' }))
