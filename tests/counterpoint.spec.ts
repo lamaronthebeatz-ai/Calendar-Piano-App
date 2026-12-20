@@ -96,8 +96,10 @@ async function solveToAnswers(page: Page) {
     if (await answers.count()) return
     if (!(await unknown.count())) break
     await page.getByRole('button', { name: /Tìm tiếp/ }).click()
-    // the verdict stays while it searches on ("Đang tìm…"); wait for answers or the button to come back
-    await expect(answers.first().or(page.getByRole('button', { name: /Tìm tiếp/ }))).toBeVisible({ timeout: 90_000 })
+    // the old verdict stays while it searches on: first see the search start ("Đang tìm…"), or the next check would still
+    // find the old "Tìm tiếp" button and run through every round at once
+    await expect(answers.first().or(page.getByRole('button', { name: 'Đang tìm…' }))).toBeVisible({ timeout: 10_000 }).catch(() => {})
+    await expect(answers.first().or(page.getByRole('button', { name: /Tìm tiếp/ }))).toBeVisible({ timeout: 120_000 })
   }
   await expect(answers.first()).toBeVisible()
 }
