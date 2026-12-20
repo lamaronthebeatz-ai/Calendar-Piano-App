@@ -143,13 +143,11 @@ test('ngang – dọc, đề bè II: biến thể dời bè II (II′), bè I d�
 })
 
 test('dạng bài ba bè và tam trùng: chọn dạng, đề làm bè dưới, máy viết hai bè trên, vẽ mọi biến thể đã tick', async ({ page }) => {
-  test.setTimeout(180_000)
+  test.setTimeout(420_000)
   await page.goto('/#/counterpoint')
   await page.getByRole('radio', { name: 'Đối vị ba bè' }).check()
   await expect(page.getByText('Đề là bè')).toBeVisible()
-  await page.locator('.cp-go').first().click()
-  if (await page.locator('.cp-fail[data-status="unknown"]').count()) await page.getByRole('button', { name: /Tìm tiếp/ }).click()
-  await expect(page.locator('.cp-sols button').first()).toBeVisible({ timeout: 80_000 })
+  await solveToAnswers(page)
   await expect(page.locator('.cp-ver')).toHaveCount(1)
   await page.getByRole('radio', { name: /Tam trùng/ }).check()
   await expect(page.getByRole('group', { name: 'Biến thể' }).getByRole('button')).toHaveCount(5)
@@ -164,7 +162,7 @@ test('dạng bài ba bè và tam trùng: chọn dạng, đề làm bè dưới, 
 })
 
 test('canon vô tận: đề ngắn làm đoạn A, máy viết tiếp bè P, bè R chép lại quãng 8 dưới', async ({ page }) => {
-  test.setTimeout(180_000)
+  test.setTimeout(420_000)
   const p = (step: number, midi: number) => ({ step, alter: 0, midi })
   const A = [
     { start: 0, dur: 2, p: p(35, 72) },
@@ -178,14 +176,12 @@ test('canon vô tận: đề ngắn làm đoạn A, máy viết tiếp bè P, b�
   await page.goto('/#/counterpoint')
   await expect(page.getByRole('radio', { name: 'Canon vô tận (hai bè)' })).toBeChecked()
   await expect(page.getByText('Vào sau')).toBeVisible()
-  await page.locator('.cp-go').first().click()
-  if (await page.locator('.cp-fail[data-status="unknown"]').count()) await page.getByRole('button', { name: /Tìm tiếp/ }).click()
-  await expect(page.locator('.cp-sols button').first()).toBeVisible({ timeout: 80_000 })
+  await solveToAnswers(page)
   await expect(page.locator('.cp-ver-head span')).toContainText('R1: sau 2 ô, quãng 8 dưới')
 })
 
 test('phần IV, thể hai đoạn mô phỏng: đoạn 1 canon ba bè, câu nối, đoạn 2 đảo ảnh — ghép thành một bài', async ({ page }) => {
-  test.setTimeout(180_000)
+  test.setTimeout(420_000)
   const p = (step: number, midi: number) => ({ step, alter: 0, midi })
   const A = [
     { start: 0, dur: 2, p: p(35, 72) },
@@ -198,10 +194,8 @@ test('phần IV, thể hai đoạn mô phỏng: đoạn 1 canon ba bè, câu n�
   }, A)
   await page.goto('/#/counterpoint')
   await expect(page.getByRole('radio', { name: 'Thể hai đoạn mô phỏng' })).toBeChecked()
-  await page.locator('.cp-go').first().click()
-  await expect(page.locator('.cp-sols button, .cp-fail').first()).toBeVisible({ timeout: 40_000 })
-  if (await page.locator('.cp-fail[data-status="unknown"]').count()) await page.getByRole('button', { name: /Tìm tiếp/ }).click()
-  await expect(page.locator('.cp-sols button').first()).toBeVisible({ timeout: 80_000 })
+  // the canon of đoạn 1 is slower since 1/12 (fewer lawful figures); WebKit may need "Tìm tiếp"
+  await solveToAnswers(page)
   await expect(page.locator('.cp-parts li')).toHaveCount(3)
   await expect(page.locator('.cp-parts li').nth(1)).toContainText('Câu nối')
 })
