@@ -19,3 +19,4 @@
 - **Nhật ký lỗi** (`lib/errorLog.ts`): lỗi script, promise hỏng, trang sập (`RouteError`) ghi vào `localStorage['app:errors']` (30 mục, chống lặp 2 s), xem / sao chép / xoá ở Cài đặt. Không gửi đi đâu.
 - `tsconfig.app.json` thêm `noImplicitReturns`, `noImplicitOverride` (strict mặc định bật ở TS 6). `noUncheckedIndexedAccess` = 1.053 lỗi — chưa bật.
 - Test micro tách project `mic-*` (chỉ Chromium), CI chạy riêng `--workers=1` sau bộ chính — xem `workflow.md` § Bẫy.
+- (20/12) Test phức điệu chạy bộ giải trong trình duyệt: WebKit + nhiều worker chậm gấp chục lần Chromium, có thể chỉ "Chưa kết luận" sau 15 s. Dùng `solveToAnswers` (bấm "Tìm tiếp" tới khi có lời giải) và `clearStars` (bỏ ✱ bằng nút trên trang) trong `tests/counterpoint.spec.ts`; đừng sửa `localStorage` rồi tải lại.

@@ -1,11 +1,10 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     sessionStorage.setItem('app:unlocked', '1')
     localStorage.setItem('onboarding-done', '1')
-    // a test that edits the saved exercise and reloads sets this to keep it
-    if (!sessionStorage.getItem('cp-keep')) localStorage.removeItem('counterpoint:v1')
+    localStorage.removeItem('counterpoint:v1')
   })
 })
 
@@ -86,26 +85,38 @@ test('nhập nốt thăng / giáng / bình cho nốt kế tiếp', async ({ page
   await expect(page.locator('.cp-card svg text').filter({ hasText: '♮' })).toHaveCount(1)
 })
 
+/** Solve and wait for answers. A slow engine (WebKit under parallel workers) may only time out first ("Chưa kết luận");
+ * searching on must reach answers. */
+async function solveToAnswers(page: Page) {
+  await page.locator('.cp-go').first().click()
+  const answers = page.locator('.cp-sols button')
+  const unknown = page.locator('.cp-fail[data-status="unknown"]')
+  for (let i = 0; i < 4; i++) {
+    await expect(answers.or(page.locator('.cp-fail')).first()).toBeVisible({ timeout: 90_000 })
+    if (await answers.count()) return
+    if (!(await unknown.count())) break
+    await page.getByRole('button', { name: /Tìm tiếp/ }).click()
+    // the verdict stays while it searches on ("Đang tìm…"); wait for answers or the button to come back
+    await expect(answers.first().or(page.getByRole('button', { name: /Tìm tiếp/ }))).toBeVisible({ timeout: 90_000 })
+  }
+  await expect(answers.first()).toBeVisible()
+}
+
+/** Turn off every ✱ of the đề with the page's own buttons (the sample's ✱ leave no lawful Ih answer since 1/12). */
+async function clearStars(page: Page) {
+  const on = page.locator('.cp-stars button.is-on')
+  while (await on.count()) await on.first().click()
+}
+
 test('dạng bài chuyển động chiều ngang: tick chọn dạng, giải bài mẫu, nguyên thể và biến thể Ih chung một tổng phổ ba khuông', async ({ page }) => {
-  test.setTimeout(180_000)
+  test.setTimeout(420_000)
   await page.goto('/#/counterpoint')
   await page.getByRole('radio', { name: 'Chuyển động chiều ngang (Ih)' }).check()
   await expect(page.locator('select').filter({ hasText: '−1 ô' })).toBeVisible()
   // with its ✱ the sample has no lawful Ih −1 answer since 1/12 (two voices may not strike a dissonance in the same
   // direction); the same đề without ✱ has one
-  await page.evaluate(() => {
-    const s = JSON.parse(localStorage.getItem('counterpoint:v1')!)
-    localStorage.setItem('counterpoint:v1', JSON.stringify({ ...s, stars: [] }))
-    sessionStorage.setItem('cp-keep', '1')
-  })
-  await page.reload()
-  await expect(page.getByRole('radio', { name: 'Chuyển động chiều ngang (Ih)' })).toBeChecked()
-  await page.locator('.cp-go').first().click()
-  const done = page.locator('.cp-sols button, .cp-fail')
-  await expect(done.first()).toBeVisible({ timeout: 40_000 })
-  // a slow engine may only time out first; searching on must reach a verdict
-  if (await page.locator('.cp-fail[data-status="unknown"]').count()) await page.getByRole('button', { name: /Tìm tiếp/ }).click()
-  await expect(page.locator('.cp-sols button').first()).toBeVisible({ timeout: 80_000 })
+  await clearStars(page)
+  await solveToAnswers(page)
   // the book's layout: original and shifted copy as one score, bar under bar; the copy is the given voice (đề bè II → II′)
   await expect(page.locator('.cp-ver-head span').filter({ hasText: 'BT · Ih −1' }).first()).toBeVisible()
   await expect(page.getByRole('img', { name: 'Bản nhạc 3 khuông' }).first()).toBeVisible()
@@ -120,18 +131,12 @@ test('dạng bài chuyển động chiều ngang: tick chọn dạng, giải bà
 })
 
 test('ngang – dọc, đề bè II: biến thể dời bè II (II′), bè I dùng chung cho hai bản', async ({ page }) => {
-  test.setTimeout(180_000)
+  test.setTimeout(420_000)
   await page.goto('/#/counterpoint')
   await page.getByRole('radio', { name: /ngang – dọc/ }).check()
-  // the sample's đề is bè II; without its ✱ it has an answer for Ih −1, Iv −7
-  await page.evaluate(() => {
-    const s = JSON.parse(localStorage.getItem('counterpoint:v1')!)
-    localStorage.setItem('counterpoint:v1', JSON.stringify({ ...s, givenIs: 'II', stars: [], ih: -1, iv: -7 }))
-    sessionStorage.setItem('cp-keep', '1')
-  })
-  await page.reload()
-  await page.locator('.cp-go').first().click()
-  await expect(page.locator('.cp-sols button').first()).toBeVisible({ timeout: 80_000 })
+  // the sample's đề is bè II, with Ih −1, Iv −7 by default; without its ✱ it has an answer
+  await clearStars(page)
+  await solveToAnswers(page)
   const head = page.locator('.cp-ver-head b').first()
   await expect(head).toHaveText(/(^| · )II′( · |$)/)
   await expect(head).not.toHaveText(/(^| · )I′( · |$)/)
