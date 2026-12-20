@@ -102,20 +102,22 @@ async function solveToAnswers(page: Page) {
   await expect(answers.first()).toBeVisible()
 }
 
-/** Turn off every ✱ of the đề with the page's own buttons (the sample's ✱ leave no lawful Ih answer since 1/12). */
-async function clearStars(page: Page) {
-  const on = page.locator('.cp-stars button.is-on')
-  while (await on.count()) await on.first().click()
+/** A three-bar đề (bè II: E4 – D4 – C4, 2/2, no ✱): the Ih layout tests need an answer fast, and WebKit on the CI runner
+ * cannot find one for the seven-bar sample in minutes. */
+async function shortIh(page: Page, form: 'ngang' | 'ngang-doc') {
+  const p = (step: number, midi: number) => ({ step, alter: 0, midi })
+  const given = [{ start: 0, dur: 4, p: p(30, 64) }, { start: 4, dur: 4, p: p(29, 62) }, { start: 8, dur: 4, p: p(28, 60) }]
+  await page.addInitScript(([given, form]) => {
+    localStorage.setItem('counterpoint:v1', JSON.stringify({ keyIdx: 0, meterIdx: 2, givenIs: 'II', given, stars: [], form, ih: -1, iv: -7 }))
+  }, [given, form] as const)
 }
 
 test('dạng bài chuyển động chiều ngang: tick chọn dạng, giải bài mẫu, nguyên thể và biến thể Ih chung một tổng phổ ba khuông', async ({ page }) => {
   test.setTimeout(420_000)
+  await shortIh(page, 'ngang')
   await page.goto('/#/counterpoint')
-  await page.getByRole('radio', { name: 'Chuyển động chiều ngang (Ih)' }).check()
+  await expect(page.getByRole('radio', { name: 'Chuyển động chiều ngang (Ih)' })).toBeChecked()
   await expect(page.locator('select').filter({ hasText: '−1 ô' })).toBeVisible()
-  // with its ✱ the sample has no lawful Ih −1 answer since 1/12 (two voices may not strike a dissonance in the same
-  // direction); the same đề without ✱ has one
-  await clearStars(page)
   await solveToAnswers(page)
   // the book's layout: original and shifted copy as one score, bar under bar; the copy is the given voice (đề bè II → II′)
   await expect(page.locator('.cp-ver-head span').filter({ hasText: 'BT · Ih −1' }).first()).toBeVisible()
@@ -132,10 +134,9 @@ test('dạng bài chuyển động chiều ngang: tick chọn dạng, giải bà
 
 test('ngang – dọc, đề bè II: biến thể dời bè II (II′), bè I dùng chung cho hai bản', async ({ page }) => {
   test.setTimeout(420_000)
+  await shortIh(page, 'ngang-doc')
   await page.goto('/#/counterpoint')
-  await page.getByRole('radio', { name: /ngang – dọc/ }).check()
-  // the sample's đề is bè II, with Ih −1, Iv −7 by default; without its ✱ it has an answer
-  await clearStars(page)
+  await expect(page.getByRole('radio', { name: /ngang – dọc/ })).toBeChecked()
   await solveToAnswers(page)
   const head = page.locator('.cp-ver-head b').first()
   await expect(head).toHaveText(/(^| · )II′( · |$)/)
