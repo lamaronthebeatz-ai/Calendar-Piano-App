@@ -13,7 +13,7 @@ test('Trung tâm tri thức: số liệu thật, toàn vẹn sổ luật, tra c�
   await expect(stats).toContainText('bài thư viện')
   // the glossary is fetched: its count must not stay at the empty first render
   await expect(stats.locator('.umk-stat', { hasText: 'thuật ngữ đa ngữ' }).locator('b')).not.toHaveText('0')
-  await expect(page.getByText(/counterpoint\.strict\.pham-tu-huong-1991@2: (\d+)\/\1 mục có trong UMK/)).toBeVisible()
+  await expect(page.getByText(/counterpoint\.strict\.pham-tu-huong-1991@\d+: (\d+)\/\1 mục có trong UMK/)).toBeVisible()
   await expect(page.getByText('Quan hệ không trỏ tới đâu: 0')).toBeVisible()
   await page.getByRole('tab', { name: 'Sổ luật' }).click()
   await expect(page.locator('[data-umk-rulebook="counterpoint.strict.pham-tu-huong-1991"]')).toContainText('Taneyev')

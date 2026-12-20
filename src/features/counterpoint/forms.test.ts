@@ -25,7 +25,8 @@ describe('phần IV: hình thức', () => {
     { ...base, form: 'hai-doan-mo-phong', given: line('C5:2 D5:2 | E5:2 C5:2'), at: 0 },
   ] as FormSpec[]) {
     it(`${f.form}: các đoạn và câu nối ghép thành một bài, cả bài qua hai bộ kiểm`, () => {
-      const r = formSolve(f, 30_000)
+      // hai-doan-mo-phong takes ~9 s here since 1/12 (fewer lawful figures in the canon); CI runners are 2–3× slower
+      const r = formSolve(f, 90_000)
       expect(r.status).toBe('valid')
       const { lines, parts, fixed } = r.solutions[0]
       const total = Math.max(...lines.map((l) => l.at(-1)!.start + l.at(-1)!.dur))
@@ -33,12 +34,12 @@ describe('phần IV: hình thức', () => {
       expect(mcheck(mp, lines).hard).toEqual([])
       expect(mverify(mp, lines)).toEqual([])
       expect(parts.filter((p) => p.label === 'Câu nối')).toHaveLength(f.form === 'ba-doan' ? 2 : 1)
-    }, 60_000)
+    }, 120_000)
   }
   it('đoạn 2 phạm luật ngay trong đoạn A (phóng to trường độ ở quãng 8 dưới): báo vô nghiệm kèm lý do, không bịa câu nối', () => {
-    const r = formSolve({ ...base, form: 'hai-doan-mo-phong', transform: 'aug', given: line('C5:2 D5:2 | E5:2 C5:2'), at: 0 } as FormSpec, 40_000)
+    const r = formSolve({ ...base, form: 'hai-doan-mo-phong', transform: 'aug', given: line('C5:2 D5:2 | E5:2 C5:2'), at: 0 } as FormSpec, 90_000)
     // the canon of đoạn 1 needs more than a tenth of 10 s since two figures may no longer strike a dissonance together (1/12)
     expect(r.status).toBe('unsat')
     expect(r.why).toMatch(/^Đoạn 2/)
-  })
+  }, 120_000)
 })
