@@ -265,7 +265,8 @@ export function CounterpointPage() {
     const ihQ = -ihOk * B
     const versions: VersionSpec[] =
       form === 'ngang' ? [{ shift: { I: 0, II: 0 }, motion: 'near', ih: ihQ, label: `BT · Ih ${ihText(ihOk)}` }]
-      : form === 'ngang-doc' ? [{ shift: { I: st.iv, II: 0 }, motion: 'swap', ih: ihQ, label: `BT · Ih ${ihText(ihOk)} · Iv ${minus(st.iv)}` }]
+      // the copied voice is the given one (Lamar 1/12, 20/12): đề bè II → bè II carries the Iv move, bè I stays shared
+      : form === 'ngang-doc' ? [{ shift: st.givenIs === 'II' ? { I: 0, II: st.iv } : { I: st.iv, II: 0 }, motion: 'swap', ih: ihQ, label: `BT · Ih ${ihText(ihOk)} · Iv ${minus(st.iv)}` }]
       : form === 'dao-anh' ? [{ shift: { I: 0, II: 0 }, motion: 'near', mirror: true, label: 'BT · đảo ảnh' }]
       : st.versions.some(isMain) ? st.versions : labelled([main, ...st.versions], st.iv)
     return { key, meter, given: st.given, givenIs: st.givenIs, stars: st.stars, versions, starsOnly: true, quarterPrep: st.quarterPrep }
@@ -623,8 +624,8 @@ export function CounterpointPage() {
                 )}
               </div>
               <p className="cp-note">
-                {form === 'ngang' && 'Biến thể: bè I chép lại cùng cao độ, vào lệch Ih ô (− là bè I vào muộn hơn); bè đối vị phải đúng luật đối vị đơn giản với cả bè I lẫn bè chép (tr. 30–33).'}
-                {form === 'ngang-doc' && 'Biến thể: bè I chép lệch Ih ô và dời Iv; bè đối vị nằm giữa hai bè canon giả và theo luật đối vị đơn giản (tr. 33–35).'}
+                {form === 'ngang' && `Biến thể: bè ${st.givenIs} (bè đề) chép lại cùng cao độ, vào lệch Ih ô (− là bè I vào muộn hơn bè II); bè đối vị phải đúng luật đối vị đơn giản với cả bè đề lẫn bè chép (tr. 30–33).`}
+                {form === 'ngang-doc' && `Biến thể: bè ${st.givenIs} (bè đề) chép lệch Ih ô và dời Iv; bè đối vị nằm giữa hai bè canon giả và theo luật đối vị đơn giản (tr. 33–35).`}
                 {form === 'dao-anh' && `Biến thể: cả hai bè soi gương quanh trục ${SOLFA[(key.tonic + (key.minor ? 3 : 1)) % 7]} (giọng trưởng lấy bậc II, giọng thứ bậc IV); vì nốt nghịch ở nguyên thể thành giải quyết đi lên ở biến thể, quãng 2 và quãng 7 không dùng được ở phách mạnh (tr. 35–36).`}{' '}
                 <Link to={`/theory/${FORMS.find((f) => f.id === form)!.ref}`}>Lý thuyết</Link>
               </p>

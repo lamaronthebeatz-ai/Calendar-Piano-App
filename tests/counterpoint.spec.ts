@@ -119,6 +119,24 @@ test('dạng bài chuyển động chiều ngang: tick chọn dạng, giải bà
   await page.getByRole('button', { name: '■ Dừng' }).first().click()
 })
 
+test('ngang – dọc, đề bè II: biến thể dời bè II (II′), bè I dùng chung cho hai bản', async ({ page }) => {
+  test.setTimeout(180_000)
+  await page.goto('/#/counterpoint')
+  await page.getByRole('radio', { name: /ngang – dọc/ }).check()
+  // the sample's đề is bè II; without its ✱ it has an answer for Ih −1, Iv −7
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('counterpoint:v1')!)
+    localStorage.setItem('counterpoint:v1', JSON.stringify({ ...s, givenIs: 'II', stars: [], ih: -1, iv: -7 }))
+    sessionStorage.setItem('cp-keep', '1')
+  })
+  await page.reload()
+  await page.locator('.cp-go').first().click()
+  await expect(page.locator('.cp-sols button').first()).toBeVisible({ timeout: 80_000 })
+  const head = page.locator('.cp-ver-head b').first()
+  await expect(head).toHaveText(/(^| · )II′( · |$)/)
+  await expect(head).not.toHaveText(/(^| · )I′( · |$)/)
+})
+
 test('dạng bài ba bè và tam trùng: chọn dạng, đề làm bè dưới, máy viết hai bè trên, vẽ mọi biến thể đã tick', async ({ page }) => {
   test.setTimeout(180_000)
   await page.goto('/#/counterpoint')
