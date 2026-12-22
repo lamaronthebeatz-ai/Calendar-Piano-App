@@ -11,7 +11,7 @@ import {
 import { check, RULES, totalOf, versionsOf, type Problem, type Report, type VersionSpec, type Violation } from './rules'
 import { domainOf, labelled, splitsOf, type Generated, type Hint, type Level, type Rescue, type Solution, type SolveResult, type SplitStatus } from './solver'
 import type { Req } from './solver.worker'
-import { ScoreSvg, type Mark } from './ScoreSvg'
+import { ScoreSvg, autoClef, type Clef, type Mark } from './ScoreSvg'
 import { MultiPanel } from './MultiPanel'
 import { MULTI_FORMS, type MultiForm } from './multi'
 import { CanonPanel } from './CanonPanel'
@@ -60,9 +60,39 @@ const minus = (n: number) => String(n).replace('-', '−')
 type Saved = {
   keyIdx: number; meterIdx: number; givenIs: 'I' | 'II'; given: Seg[]; stars: number[]; iv: number; versions: VersionSpec[]; quarterPrep: boolean; mine: Seg[]
   form: Form; ih: number
+  /** the clef each voice is drawn in; 'auto' follows its register (only how it looks, never the exercise) */
+  clefs: Clefs
   /** the student's further lines for three/four voices and canons (the first one is `mine`) */
   extra: Seg[][]
   origin: 'teacher' | 'gen'; locked: boolean; answer: Seg[] | null; answerSig: string
+}
+type ClefPick = 'auto' | Clef
+type Clefs = { I: ClefPick; II: ClefPick }
+const CLEF_LABEL: [ClefPick, string][] = [['auto', 'Tự động'], ['treble', 'Khoá Sol'], ['bass', 'Khoá Fa']]
+/** The clef of a voice in a version: the chosen one where the voice sits as written, its register's where it moved. */
+const clefIn = (clefs: Clefs | undefined, voice: 'I' | 'II', moved: boolean): Clef | undefined => {
+  const c = clefs?.[voice]
+  return !c || c === 'auto' || moved ? undefined : c
+}
+type Part = { segs: Seg[]; voice: 'I' | 'II'; moved?: boolean; muted?: boolean }
+/**
+ * How two voices are drawn: on one staff as before, unless a chosen clef puts them in different clefs — then one staff
+ * each, the upper with the marks over it, the lower with the numbers under it.
+ */
+function twoVoices(up: Part, lo: Part, clefs: Clefs | undefined, below: Mark[], above: Mark[]) {
+  const cu = clefIn(clefs, up.voice, !!up.moved)
+  const cl = clefIn(clefs, lo.voice, !!lo.moved)
+  const voices = [{ segs: up.segs, up: true, muted: up.muted }, { segs: lo.segs, up: false, muted: lo.muted }]
+  if (!cu && !cl) return { voices, below, above }
+  const eu = cu ?? autoClef(up.segs)
+  const el = cl ?? autoClef(lo.segs)
+  if (eu === el) return { voices, below, above, clef: eu }
+  return {
+    staves: [
+      { voices: [{ segs: up.segs, up: true, muted: up.muted }], above, clef: eu },
+      { voices: [{ segs: lo.segs, up: true, muted: lo.muted }], below, clef: el },
+    ],
+  }
 }
 const sigOf = (s: Saved) => JSON.stringify([s.keyIdx, s.meterIdx, s.givenIs, s.given, s.stars, s.iv, s.versions, s.form, s.ih])
 const LEVELS: [Level, string][] = [['de', 'Dễ'], ['vua', 'Vừa'], ['kho', 'Khó']]
@@ -93,6 +123,7 @@ function example(): Saved {
     mine: [],
     form: 'doc',
     ih: -1,
+    clefs: { I: 'auto', II: 'auto' },
     extra: [],
     origin: 'teacher',
     locked: false,
@@ -455,6 +486,14 @@ export function CounterpointPage() {
               <option value="I">bè trên (I)</option>
             </select>
           </label>
+          {!special && (['I', 'II'] as const).map((b) => (
+            <label key={b}>
+              Khoá bè {b}
+              <select aria-label={`Khoá bè ${b}`} value={st.clefs?.[b] ?? 'auto'} onChange={(e) => setSt((s) => ({ ...s, clefs: { ...s.clefs, [b]: e.target.value as ClefPick } }))}>
+                {CLEF_LABEL.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select>
+            </label>
+          ))}
         </div>
 
         {/* editor */}
@@ -477,11 +516,16 @@ export function CounterpointPage() {
             )}
           </div>
           <ScoreSvg
-            voices={editing === 'given' ? [{ segs: st.given, up: st.givenIs === 'I' }] : [{ segs: st.given, up: st.givenIs === 'I', muted: true }, { segs: editSegs, up: st.givenIs === 'II' }]}
+            {...(editing === 'given'
+              ? { voices: [{ segs: st.given, up: st.givenIs === 'I' }], above: stars, clef: special ? undefined : clefIn(st.clefs, st.givenIs, false) }
+              : special
+                ? { voices: [{ segs: st.given, up: st.givenIs === 'I', muted: true }, { segs: editSegs, up: st.givenIs === 'II' }], above: stars }
+                : st.givenIs === 'I'
+                ? twoVoices({ segs: st.given, voice: 'I', muted: true }, { segs: editSegs, voice: 'II' }, st.clefs, [], stars)
+                : twoVoices({ segs: editSegs, voice: 'I' }, { segs: st.given, voice: 'II', muted: true }, st.clefs, [], stars))}
             meter={meter}
             keySig={sig}
             total={Math.max(total, B)}
-            above={stars}
             width={width}
           />
           {!locked && (<>
@@ -690,7 +734,7 @@ export function CounterpointPage() {
         {answerOk && showAnswer && (
           <div className="cp-card">
             <h2>Đáp án của máy (một trong nhiều cách)</h2>
-            <Versions list={shownOf(st.answer!)} id="a" problem={problem} stars={stars} width={width} playing={playing} now={now} onPlay={play} />
+            <Versions list={shownOf(st.answer!)} id="a" problem={problem} stars={stars} width={width} playing={playing} now={now} onPlay={play} clefs={st.clefs} />
           </div>
         )}
 
@@ -700,7 +744,7 @@ export function CounterpointPage() {
           <RescueView
             r={rescued}
             meter={meter}
-            render={(sol, id) => <Versions list={shownOf(sol.cp)} id={id} problem={problem} stars={stars} width={width} playing={playing} now={now} onPlay={play} bad={(v) => badOf(sol.report, v)} />}
+            render={(sol, id) => <Versions list={shownOf(sol.cp)} id={id} problem={problem} stars={stars} width={width} playing={playing} now={now} onPlay={play} clefs={st.clefs} bad={(v) => badOf(sol.report, v)} />}
           />
         )}
 
@@ -725,7 +769,7 @@ export function CounterpointPage() {
                 Sổ luật <code>{result!.umre.rulebook}</code> ({result!.umre.tradition ?? 'Phạm Tú Hương 1991, theo Taneyev'} — <Link to={`/umk?id=${encodeURIComponent(`rb:${result!.umre.rulebook}`)}`}>xem trong Trung tâm tri thức</Link>) · máy UMRE {result!.umre.engine}. Mỗi luật bắt buộc được ít nhất một bộ kiểm mà máy tìm không chạy xác nhận ({result!.umre.checkers.join(', ')}); luật mềm chỉ dùng để xếp hạng. Bảng luật, trang sách và mức kiểm chứng: bài lý thuyết <a className="wiki-link" href="#/theory/doi-vi-don-gian-hai-be">Đối vị đơn giản hai bè</a> → “Luật trong bộ máy UMRE”.
               </details>
             )}
-            <Versions list={shown} id="s" problem={problem} stars={stars} width={width} playing={playing} now={now} onPlay={play} />
+            <Versions list={shown} id="s" problem={problem} stars={stars} width={width} playing={playing} now={now} onPlay={play} clefs={st.clefs} />
             <Remarks report={sol.report} meter={meter} title="Ghi chú (luật mềm, không bắt buộc)" />
           </div>
         )}
@@ -733,7 +777,7 @@ export function CounterpointPage() {
         {graded && mineVersions && (
           <div className="cp-card">
             <h2>{graded.hard.length ? `Bài của bạn có ${graded.hard.length} lỗi` : 'Bài của bạn đúng mọi luật bắt buộc'}</h2>
-            <Versions list={mineVersions} id="m" problem={problem} stars={stars} width={width} playing={playing} now={now} onPlay={play} bad={(v) => badOf(graded, v)} />
+            <Versions list={mineVersions} id="m" problem={problem} stars={stars} width={width} playing={playing} now={now} onPlay={play} clefs={st.clefs} bad={(v) => badOf(graded, v)} />
             <Remarks report={graded} meter={meter} title="Danh sách lỗi" hard />
             {umreGrade && (
               <p className="cp-note cp-umre" data-status={umreGrade.status}>
@@ -750,17 +794,17 @@ export function CounterpointPage() {
   )
 }
 
-type ListProps = { list: Version[]; id: string; problem: Problem; stars: Mark[]; width: number; playing: string | null; now: number; onPlay: (id: string, v: Version | Seg[][]) => void; bad?: (v: Version) => Violation[] }
+type ListProps = { list: Version[]; id: string; problem: Problem; stars: Mark[]; width: number; playing: string | null; now: number; onPlay: (id: string, v: Version | Seg[][]) => void; bad?: (v: Version) => Violation[]; clefs?: Clefs }
 
 /** The versions of an answer: one staff pair each, except the horizontal shift (Ih), set as one score — see IhScore. */
-function Versions({ list, id, problem, stars, width, playing, now, onPlay, bad }: ListProps) {
+function Versions({ list, id, problem, stars, width, playing, now, onPlay, bad, clefs }: ListProps) {
   const nt = list.find((v) => isOriginal(v))
   const bt = list.filter((v) => v.ih)
-  if (nt && bt.length === 1 && list.length === 2) return <IhScore nt={nt} bt={bt[0]} id={id} problem={problem} stars={stars} width={width} playing={playing} now={now} onPlay={onPlay} bad={bad} />
+  if (nt && bt.length === 1 && list.length === 2) return <IhScore nt={nt} bt={bt[0]} id={id} problem={problem} stars={stars} width={width} playing={playing} now={now} onPlay={onPlay} bad={bad} clefs={clefs} />
   return (
     <>
       {list.map((v, i) => (
-        <VersionView key={i} v={v} problem={problem} stars={stars} width={width} playing={playing === `${id}${i}`} now={playing === `${id}${i}` ? now : -1} onPlay={() => onPlay(`${id}${i}`, v)} bad={bad?.(v)} />
+        <VersionView key={i} v={v} problem={problem} stars={stars} width={width} playing={playing === `${id}${i}`} now={playing === `${id}${i}` ? now : -1} onPlay={() => onPlay(`${id}${i}`, v)} bad={bad?.(v)} clefs={clefs} />
       ))}
     </>
   )
@@ -773,7 +817,7 @@ function Versions({ list, id, problem, stars, width, playing, now, onPlay, bad }
  * version's under the copy. When the copy enters earlier than the original, the whole score
  * starts that much later (`pad`).
  */
-function IhScore({ nt, bt, id, problem, stars, width, playing, now, onPlay, bad }: Omit<ListProps, 'list'> & { nt: Version; bt: Version }) {
+function IhScore({ nt, bt, id, problem, stars, width, playing, now, onPlay, bad, clefs }: Omit<ListProps, 'list'> & { nt: Version; bt: Version }) {
   const givenI = problem.givenIs === 'I'
   const ih = bt.ih ?? 0
   // delays inside the version (see makeVersion): the copy's and the shared free voice's
@@ -789,9 +833,10 @@ function IhScore({ nt, bt, id, problem, stars, width, playing, now, onPlay, bad 
   const mean = (segs: Seg[]) => segs.reduce((a, x) => a + x.p.step, 0) / Math.max(1, segs.length)
   const mark = (v: Version, d: number) => moveMarks(numbersOf(v, problem.meter).map((m) => (bad?.(v).some((b) => b.t === m.t) ? { ...m, bad: true } : m)), d)
   const lines = [
-    { label: 'I', segs: move(nt.I, pad) },
-    { label: 'II', segs: move(nt.II, pad), below: mark(nt, pad) },
-    { label: givenI ? 'I′' : 'II′', segs: copy, below: mark(bt, btOff) },
+    { label: 'I', segs: move(nt.I, pad), clef: clefIn(clefs, 'I', false) },
+    { label: 'II', segs: move(nt.II, pad), below: mark(nt, pad), clef: clefIn(clefs, 'II', false) },
+    // the copy keeps the voice's clef unless ngang – dọc moved it by Iv
+    { label: givenI ? 'I′' : 'II′', segs: copy, below: mark(bt, btOff), clef: clefIn(clefs, givenI ? 'I' : 'II', (givenI ? bt.shift.I : bt.shift.II) !== 0) },
   ].sort((a, b) => mean(b.segs) - mean(a.segs))
   const total = Math.max(totalOf(problem), ...lines.flatMap((l) => l.segs.map((x) => x.start + x.dur)))
   const ids = [`${id}0`, `${id}1`, `${id}all`]
@@ -807,7 +852,7 @@ function IhScore({ nt, bt, id, problem, stars, width, playing, now, onPlay, bad 
         <button onClick={() => onPlay(ids[2], lines.map((l) => l.segs))}>{playing === ids[2] ? '■ Dừng' : '▶ Cả ba bè'}</button>
       </div>
       <ScoreSvg
-        staves={lines.map((l, k) => ({ label: l.label, voices: [{ segs: l.segs, up: true }], below: l.below, above: k === 0 ? moveMarks(stars, pad) : [] }))}
+        staves={lines.map((l, k) => ({ label: l.label, voices: [{ segs: l.segs, up: true }], below: l.below, above: k === 0 ? moveMarks(stars, pad) : [], clef: l.clef }))}
         meter={problem.meter}
         keySig={keySig(nt.keyI)}
         total={total}
@@ -818,13 +863,19 @@ function IhScore({ nt, bt, id, problem, stars, width, playing, now, onPlay, bad 
   )
 }
 
-function VersionView({ v, problem, stars, width, playing, now, onPlay, bad = [] }: { v: Version; problem: Problem; stars: Mark[]; width: number; playing: boolean; now: number; onPlay: () => void; bad?: Violation[] }) {
+function VersionView({ v, problem, stars, width, playing, now, onPlay, bad = [], clefs }: { v: Version; problem: Problem; stars: Mark[]; width: number; playing: boolean; now: number; onPlay: () => void; bad?: Violation[]; clefs?: Clefs }) {
   const { upper, lower } = upperLower(v)
   const same = v.keyI.tonic === v.keyII.tonic && v.keyI.alter === v.keyII.alter
   const sig = same ? keySig(v.keyI) : 0
   // a time-shifted version runs past the original's end
   const total = Math.max(totalOf(problem), ...[...upper, ...lower].map((s) => s.start + s.dur))
   const nums = numbersOf(v, problem.meter).map((m) => (bad.some((b) => b.t === m.t) ? { ...m, bad: true } : m))
+  // which voice sits on top, and whether this version moved it (a moved voice takes its register's clef)
+  const swap = v.motion === 'swap'
+  const movedI = v.shift.I !== 0 || !!v.mirror
+  const movedII = v.shift.II !== 0 || !!v.mirror
+  const upperPart: Part = { segs: upper, voice: swap ? 'II' : 'I', moved: swap ? movedII : movedI }
+  const lowerPart: Part = { segs: lower, voice: swap ? 'I' : 'II', moved: swap ? movedI : movedII }
   return (
     <div className="cp-ver">
       <div className="cp-ver-head">
@@ -832,7 +883,7 @@ function VersionView({ v, problem, stars, width, playing, now, onPlay, bad = [] 
         <span>{(v.shift.I === 0 && v.shift.II === 0) ? keyName(problem.key) : same ? keyName(v.keyI) : `bè I ${keyName(v.keyI)} · bè II ${keyName(v.keyII)}`}</span>
         <button onClick={onPlay}>{playing ? '■ Dừng' : '▶ Nghe'}</button>
       </div>
-      <ScoreSvg voices={[{ segs: upper, up: true }, { segs: lower, up: false }]} meter={problem.meter} keySig={sig} total={total} below={nums} above={v.ih ? [] : stars} width={width} now={now} />
+      <ScoreSvg {...twoVoices(upperPart, lowerPart, clefs, nums, v.ih ? [] : stars)} meter={problem.meter} keySig={sig} total={total} width={width} now={now} />
     </div>
   )
 }

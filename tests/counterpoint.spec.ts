@@ -72,6 +72,19 @@ test('sinh đề có lời giải, luyện từng nốt với gợi ý', async (
   await expect(page.locator('.cp-umre')).toContainText('bài chưa viết đủ', { timeout: 15_000 })
 })
 
+test('chọn khoá cho từng bè: đề bè II đổi sang khoá Fa, rồi về khoá Sol', async ({ page }) => {
+  await page.goto('/#/counterpoint')
+  const editor = page.locator('.cp-card', { has: page.locator('.cp-tabs') }).first().locator('svg').first()
+  // the sample's đề (C4 – G4) is drawn in the treble clef by itself
+  await expect(editor).toContainText('𝄞')
+  await page.getByLabel('Khoá bè II', { exact: true }).selectOption('bass')
+  await expect(editor).toContainText('𝄢')
+  await expect(editor).not.toContainText('𝄞')
+  await page.getByLabel('Khoá bè II', { exact: true }).selectOption('treble')
+  await expect(editor).toContainText('𝄞')
+  await expect(editor).not.toContainText('𝄢')
+})
+
 test('nhập nốt thăng / giáng / bình cho nốt kế tiếp', async ({ page }) => {
   await page.goto('/#/counterpoint')
   await page.getByRole('button', { name: 'Xoá hết' }).click()

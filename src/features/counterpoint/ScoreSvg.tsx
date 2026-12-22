@@ -10,7 +10,10 @@ const SYS_H = 118
 export type Mark = { t: number; text: string; bad?: boolean; line?: 'over' | 'under' }
 type Voice = { segs: Seg[]; up: boolean; muted?: boolean }
 /** One staff of a system: its voices, marks, and a name drawn at its left (I, I′, II). */
-export type Staff = { voices: Voice[]; below?: Mark[]; above?: Mark[]; label?: string }
+export type Staff = { voices: Voice[]; below?: Mark[]; above?: Mark[]; label?: string; clef?: Clef }
+/** A fixed clef; without one a staff takes the bass clef when its notes lie low (average below B3). */
+export type Clef = 'treble' | 'bass'
+export const autoClef = (segs: Seg[]): Clef => (segs.reduce((a, x) => a + x.p.step, 0) / Math.max(1, segs.length) < 27 ? 'bass' : 'treble')
 
 const SHARP_STEPS = [38, 35, 39, 36, 33, 37, 34] // treble F5 C5 G5 D5 A4 E5 B4
 const FLAT_STEPS = [34, 37, 33, 36, 32, 35, 31] // treble B4 E5 A4 D5 G4 C5 F4
@@ -21,8 +24,9 @@ const FLAT_STEPS = [34, 37, 33, 36, 32, 35, 31] // treble B4 E5 A4 D5 G4 C5 F4
  * `staves`: several staves in one system, bar lines running through all of them, bar under bar (the book's Ih
  * examples set I, I′ and II this way to compare them bar by bar).
  */
-export function ScoreSvg({ voices = [], meter, keySig, total, below = [], above = [], width, now = -1, staves: given }: {
+export function ScoreSvg({ voices = [], meter, keySig, total, below = [], above = [], width, now = -1, staves: given, clef }: {
   voices?: Voice[]
+  clef?: Clef
   meter: Meter
   keySig: number
   total: number
@@ -32,7 +36,7 @@ export function ScoreSvg({ voices = [], meter, keySig, total, below = [], above 
   now?: number
   staves?: Staff[]
 }) {
-  const staves: Staff[] = given ?? [{ voices, below, above }]
+  const staves: Staff[] = given ?? [{ voices, below, above, clef }]
   const B = barQ(meter)
   const bars = Math.ceil(total / B)
   const labelW = staves.some((st) => st.label) ? 22 : 0
@@ -40,7 +44,7 @@ export function ScoreSvg({ voices = [], meter, keySig, total, below = [], above 
   const lay = staves.map((st) => {
     const all = st.voices.flatMap((v) => v.segs)
     const avg = all.reduce((a, x) => a + x.p.step, 0) / Math.max(1, all.length)
-    const bass = avg < 27
+    const bass = st.clef ? st.clef === 'bass' : avg < 27
     return { bass, bottomStep: bass ? 18 : 30, h: staves.length === 1 ? SYS_H : TOP + 4 * GAP + ((st.below?.length ?? 0) ? 52 : 30), top: 0 }
   })
   lay.reduce((y, l) => ((l.top = y), y + l.h), 0)

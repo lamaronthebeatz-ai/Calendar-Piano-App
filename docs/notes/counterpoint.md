@@ -115,3 +115,9 @@ Nốt lưu ở quãng nghịch ngoài sơ đồ 2; "nhiều" quãng hoàn toàn/
 - **Hai bè cùng đánh nốt mới vào quãng nghịch**: Lamar chốt — được khi **cả hai là nốt trang trí và đi ngược hướng**, cấm khi cùng hướng. Hệ quả: bài mẫu (có ✱) dạng Ih −1 nay **vô nghiệm, đã chứng minh** — mọi lời giải cũ đều có chỗ hai bè cùng hướng vào nghịch (t = 14 nguyên thể, t = 22 biến thể); bỏ ✱ thì giải được (< 0,1 s). E2E chiều ngang dùng đề mẫu bỏ ✱ (`sessionStorage cp-keep` để giữ bài khi tải lại).
 - Sách bốn tác giả (Dubovsky – Evseev – Sposobin – Sokolov) **chưa có trong thư viện**, không tìm được nguyên văn; đối chiếu hoà âm dùng Rimsky-Korsakov (sách gốc mà sách bốn tác giả kế thừa). Có bản sách bốn tác giả thì đối chiếu thêm chương nốt ngoài hợp âm.
 - Canon ba bè (Phần IV) chậm hơn vì bớt đường đi: test `forms.test.ts` nới thời gian 10 → 40 s cho ca vô nghiệm.
+
+## Khoá từng bè (22/12, Lamar)
+- Ô "Khoá bè I / Khoá bè II" (Tự động / Khoá Sol / Khoá Fa), lưu ở `Saved.clefs`, **chỉ là cách vẽ** (không vào `sigOf`, không đổi bài). Tự động = như cũ: khuông có trung bình nốt dưới Si3 thì khoá Fa (`autoClef` trong `ScoreSvg`).
+- `ScoreSvg`: `Staff.clef` / prop `clef` ép khoá. Hai bè chung một khuông (`twoVoices` trong `CounterpointPage`): nếu khoá đã chọn làm hai bè khác khoá thì tách thành hai khuông (trên có ✱, dưới có số quãng), cùng khoá thì một khuông khoá đó.
+- Bè **đã bị dời** trong biến thể (Iv ≠ 0 ở bè đó, đảo ảnh) vẫn tự chọn khoá theo âm vực; bè chép Ih giữ khoá của bè gốc (ngang – dọc dời Iv thì tự động). Chưa áp cho ba – bốn bè, canon, Phần IV.
+

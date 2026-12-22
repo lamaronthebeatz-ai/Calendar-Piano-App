@@ -9,6 +9,7 @@
 - Dấu kiểm PBKDF2 **màn chào: xong (13/11)**. Khu riêng tư (Lịch, Học viên) vẫn SHA-256 cũ — Lamar có thể gửi dấu kiểm thứ hai (nhập mã khu riêng tư ở Cài đặt → Bảo mật); nhận thì thay `HASH` ở `PrivateArea.tsx`. Không bao giờ hỏi hay ghi mã thật.
 
 ## Vừa xong
+- **Phức điệu – khoá từng bè (22/12):** ô Khoá bè I / II (Tự động, Sol, Fa); hai bè khác khoá thì tách hai khuông. E2E Chromium + WebKit.
 - **CI (20/12):** đỏ 1/12 – 20/12 nên các sửa phức điệu chưa lên web; đã sửa các test (UMK ghi cứng `@2`, Phần IV và Ih quá chậm trên WebKit CI → đề ngắn, chờ "Tìm tiếp", chặn service worker ở test chặn tải JS, test lỗi tải tranh). **CI #535 xanh, đã deploy.**
 - **Phức điệu ngang – dọc (20/12):** đề bè II thì biến thể dời bè II (II′), không còn hiện I′; thêm E2E.
 - **Phức điệu – nốt trang trí (1/12):** nốt thêu về đúng nốt cũ, nốt sớm trước chính nốt ấy ở phách sau, hai bè cùng đi vào quãng nghịch chỉ được khi ngược hướng (Lamar chốt); `rules.ts` + `verify.ts` + UMRE (sổ luật v3) khớp nhau; hai chỗ lệch cũ (chấm dôi 4/2, giải quyết có trang trí) đã sửa. Bài mẫu có ✱ dạng Ih −1 nay vô nghiệm (đã chứng minh). Chưa đối chiếu sách hoà âm bốn tác giả (không có bản).
